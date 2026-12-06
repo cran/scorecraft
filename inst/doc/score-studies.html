@@ -394,21 +394,21 @@ one-sided Fisher test that the band is riskier than the band before it
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_study_bands&gt; target &quot;default&quot; | objective risk | higher_is_safer</span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;   bands frozen on &#39;train&#39;, read on &#39;holdout&#39; | 10 requested, 10 effective (uniform)</span></span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt;   sample             n    events     rate AUC [95% CI]           Gini     KS     IV     PSI  reversals</span></span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt;   train          2,800       399   14.25% 0.7856 [0.763, 0.805]  0.571  0.441  1.136       -         0</span></span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt;   holdout        1,400       203   14.50% 0.7394 [0.710, 0.763]  0.479  0.389  0.804  0.0069         0</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt;   train          2,800       399   14.25% 0.7936 [0.773, 0.810]  0.587  0.446  1.284       -         0</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt;   holdout        1,400       203   14.50% 0.7320 [0.698, 0.750]  0.464  0.355  0.764  0.0183         0</span></span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; Bands on &#39;holdout&#39; (event-richest first; 95% Jeffreys interval of the rate)</span></span>
 <span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;   band score                        pct rate [lo, hi]                 lift  capture     KS p_rev_adj</span></span>
-<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;      1 [-Inf, 509.8922)            9.1% 35.43% [27.52%, 44.00%]       2.44    22.2%  0.153         -</span></span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;      2 [509.8922, 523.5026)        9.1% 27.34% [20.19%, 35.51%]       1.89    39.4%  0.248     1.000</span></span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;      3 [523.5026, 533.3684)        9.9% 26.62% [19.81%, 34.39%]       1.84    57.6%  0.345     1.000</span></span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;      4 [533.3684, 542.0923)       10.6% 17.45% [12.01%, 24.14%]       1.20    70.4%  0.370     1.000</span></span>
-<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt;      5 [542.0923, 550.3612)       10.8% 11.26% [6.96%, 17.03%]        0.78    78.8%  0.342     1.000</span></span>
-<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt;      6 [550.3612, 557.7648)       10.6% 12.16% [7.64%, 18.15%]        0.84    87.7%  0.322     1.000</span></span>
-<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;      7 [557.7648, 566.5601)       10.6% 7.38% [3.99%, 12.41%]         0.51    93.1%  0.261     1.000</span></span>
-<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt;      8 [566.5601, 576.5187)        9.1% 3.91% [1.51%, 8.35%]          0.27    95.6%  0.183     1.000</span></span>
-<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt;      9 [576.5187, 590.2783)        8.9% 3.23% [1.10%, 7.49%]          0.22    97.5%  0.102     1.000</span></span>
-<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt;     10 [590.2783, Inf)            11.2% 3.18% [1.23%, 6.84%]          0.22   100.0%  0.000     1.000</span></span></code></pre></div>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;      1 [-Inf, 507.5813)            9.8% 35.04% [27.43%, 43.27%]       2.42    23.6%  0.162         -</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;      2 [507.5813, 522.3293)        8.2% 30.43% [22.59%, 39.25%]       2.10    40.9%  0.268     1.000</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;      3 [522.3293, 533.4546)       11.7% 18.90% [13.48%, 25.41%]       1.30    56.2%  0.309     1.000</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;      4 [533.4546, 542.5473)        9.0% 15.87% [10.30%, 22.99%]       1.09    66.0%  0.319     1.000</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt;      5 [542.5473, 551.4655)       11.1% 15.38% [10.38%, 21.66%]       1.06    77.8%  0.327     1.000</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt;      6 [551.4655, 560.7045)       11.6% 12.96% [8.46%, 18.78%]        0.89    88.2%  0.313     1.000</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;      7 [560.7045, 570.785)         9.1% 7.09% [3.56%, 12.53%]         0.49    92.6%  0.259     1.000</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt;      8 [570.785, 580.3126)         8.9% 5.65% [2.56%, 10.76%]         0.39    96.1%  0.195     1.000</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt;      9 [580.3126, 595.0917)        8.7% 2.46% [0.70%, 6.42%]          0.17    97.5%  0.111     1.000</span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt;     10 [595.0917, Inf)            11.9% 2.99% [1.15%, 6.44%]          0.21   100.0%  0.000     1.000</span></span></code></pre></div>
 <p>The hold-out shows 0 significant reversal(s) of the rank order, and
 the summary compares the AUC on train and on the hold-out with bootstrap
 intervals. A band with a wide interval is a band with few events; the
@@ -426,35 +426,32 @@ show how stable each cut is.</p>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>tr</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_study_tiers&gt; target &quot;default&quot; | measure risk | higher_is_safer</span></span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt;   optimal (deviance) | 5 tiers requested, 5 achieved | fitted on &#39;train&#39; | cuts rounded to 5</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   cuts: 500, 515, 540, 555</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   cuts: 510, 530, 555, 570</span></span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;   sample             n    events     rate     IV     PSI  tiers  monotone  distinct</span></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;   train          2,800       399   14.25%  1.143       -      5       yes       yes</span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;   holdout        1,400       203   14.50%  0.752  0.0014      5        no        no</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;   train          2,800       399   14.25%  1.242       -      5       yes       yes</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;   holdout        1,400       203   14.50%  0.754  0.0012      5       yes        no</span></span>
 <span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; Tiers on &#39;holdout&#39; (event-richest first)</span></span>
 <span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;   tier label              score                        pct     rate [95% CI]               p_adj</span></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;      5 01.very high       [-Inf, 500)                 5.4%   33.33% [23.45%, 44.47%]       0.753</span></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;      4 02.high            [500, 515)                  7.5%   37.14% [28.35%, 46.63%]       0.007</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;      3 03.medium          [515, 540)                 23.6%   23.03% [18.74%, 27.80%]       0.001</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;      2 04.low             [540, 555)                 19.6%   11.64% [8.25%, 15.82%]        0.001</span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;      1 05.very low        [555, Inf)                 43.9%    5.04% [3.52%, 6.98%]             -</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;      5 01.very high       [-Inf, 510)                11.0%   33.12% [26.05%, 40.81%]       0.104</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;      4 02.high            [510, 530)                 15.4%   26.51% [20.95%, 32.70%]       0.006</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;      3 03.medium          [530, 555)                 28.2%   15.95% [12.59%, 19.80%]       0.009</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;      2 04.low             [555, 570)                 15.3%    7.94% [4.88%, 12.14%]        0.031</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;      1 05.very low        [570, Inf)                 30.1%    3.55% [2.09%, 5.65%]             -</span></span>
 <span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; Stability (30 resamples): tier agreement 84.5%, same tier count 96.7%</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; Stability (30 resamples): tier agreement 75.3%, same tier count 100.0%</span></span>
 <span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>tr<span class="sc">$</span>stability<span class="sc">$</span>cuts</span>
 <span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;      cut    score   median      q25      q75       iqr n_same</span></span>
 <span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;    &lt;int&gt;    &lt;num&gt;    &lt;num&gt;    &lt;num&gt;    &lt;num&gt;     &lt;num&gt;  &lt;num&gt;</span></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; 1:     1 502.3609 504.4274 502.3609 506.1428  3.781886     29</span></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; 2:     2 516.0750 516.0750 516.0750 526.5455 10.470557     29</span></span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt; 3:     3 538.0089 539.6230 538.0089 542.0923  4.083412     29</span></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; 4:     4 555.0927 555.0927 552.8810 556.8089  3.927859     29</span></span></code></pre></div>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; 1:     1 507.5813 507.5813 505.6820 507.5813  1.899227     30</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; 2:     2 529.7159 524.6414 521.3875 530.5747  9.187203     30</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt; 3:     3 554.7777 547.0559 536.0483 547.0559 11.007599     30</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; 4:     4 570.7850 564.3034 559.2544 566.0601  6.805746     30</span></span></code></pre></div>
 <p>The tiers are fitted on train, so the hold-out tells whether they
-hold. Its summary line reads <code>monotone</code> “no”: the tiers are
-monotone on train by construction, but on the hold-out at least one pair
-of adjacent tiers comes out in the wrong order. The p_adj column and the
-intervals of the table say which pair, and whether the two tiers can be
-told apart at all on new data. The interquartile range of each refitted
-cut, in score points, shows which boundaries the data pins down and
-which ones a different sample would move.</p>
+hold. Its summary line reads <code>monotone</code> “yes”: the event rate
+rises from tier to tier on the hold-out too. The interquartile range of
+each refitted cut, in score points, shows which boundaries the data pins
+down and which ones a different sample would move.</p>
 <p><code>scr_rag()</code> turns the comparison of the hold-out with
 train into red, amber and green lights for discrimination, calibration,
 stability and the variables of the scorecard, each lit only when its
@@ -463,7 +460,7 @@ confidence interval or test shows a deviation.</p>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>rg<span class="sc">$</span>summary</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt;     sample  group discrimination calibration stability variables overall reason</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;     &lt;char&gt; &lt;char&gt;         &lt;char&gt;      &lt;char&gt;    &lt;char&gt;    &lt;char&gt;  &lt;char&gt; &lt;char&gt;</span></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 1: holdout    all          amber       green     green     amber   amber</span></span></code></pre></div>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 1: holdout    all            red       green     green     amber     red</span></span></code></pre></div>
 </div>
 <div id="fraud-tail-bands-action-tiers-and-a-daily-capacity" class="section level2">
 <h2>3. Fraud: tail bands, action tiers and a daily capacity</h2>
@@ -475,21 +472,21 @@ scores.</p>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>bf<span class="sc">$</span>table[sample <span class="sc">==</span> <span class="st">&quot;holdout&quot;</span>, .(band, label, pct, rate, lift, capture)]</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;     band                label        pct       rate      lift    capture</span></span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt;    &lt;int&gt;               &lt;char&gt;      &lt;num&gt;      &lt;num&gt;     &lt;num&gt;      &lt;num&gt;</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; 1:     1      [490.1607, Inf) 0.01428571 0.35000000 2.4137931 0.03448276</span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 2:     2 [474.5723, 490.1607) 0.03785714 0.33962264 2.3422251 0.12315271</span></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 3:     3 [464.3536, 474.5723) 0.03857143 0.37037037 2.5542784 0.22167488</span></span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; 4:     4 [450.7431, 464.3536) 0.09142857 0.27343750 1.8857759 0.39408867</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 5:     5 [423.8846, 450.7431) 0.31357143 0.18223235 1.2567748 0.78817734</span></span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 6:     6     [-Inf, 423.8846) 0.50428571 0.06090652 0.4200449 1.00000000</span></span></code></pre></div>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; 1:     1      [492.3812, Inf) 0.01642857 0.47826087 3.2983508 0.05418719</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 2:     2 [478.3315, 492.3812) 0.03214286 0.28888889 1.9923372 0.11822660</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 3:     3 [466.6645, 478.3315) 0.04928571 0.34782609 2.3988006 0.23645320</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; 4:     4 [451.9165, 466.6645) 0.08214286 0.30434783 2.0989505 0.40886700</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 5:     5 [422.7803, 451.9165) 0.31857143 0.16816143 1.1597340 0.77832512</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 6:     6     [-Inf, 422.7803) 0.50142857 0.06410256 0.4420866 1.00000000</span></span></code></pre></div>
 <p>Three actions (pass, review, block) are three tiers; the labels
 follow the event rate, lowest first.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>tf <span class="ot">&lt;-</span> <span class="fu">scr_tiers</span>(fraud, <span class="at">n_tiers =</span> <span class="dv">3</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;pass&quot;</span>, <span class="st">&quot;review&quot;</span>, <span class="st">&quot;block&quot;</span>))</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>tf<span class="sc">$</span>table[sample <span class="sc">==</span> <span class="st">&quot;holdout&quot;</span>, .(tier, label, score_lo, score_hi, pct, rate)]</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt;     tier  label score_lo score_hi       pct       rate</span></span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;    &lt;int&gt; &lt;char&gt;    &lt;num&gt;    &lt;num&gt;     &lt;num&gt;      &lt;num&gt;</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 1:     3  block 458.1708      Inf 0.1321429 0.35675676</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; 2:     2 review 423.2734 458.1708 0.3728571 0.18390805</span></span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; 3:     1   pass     -Inf 423.2734 0.4950000 0.05916306</span></span></code></pre></div>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 1:     3  block 453.9358      Inf 0.1621429 0.33039648</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; 2:     2 review 419.4680 453.9358 0.3814286 0.17977528</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; 3:     1   pass     -Inf 419.4680 0.4564286 0.05007825</span></span></code></pre></div>
 <p>How deep can the review queue go? A review team has a capacity per
 day. <code>scr_operating()</code> accumulates the score from its
 event-rich end and, with a date column, reads the selected volume of
@@ -505,26 +502,26 @@ are not.</p>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>                      <span class="at">max_per_day =</span> <span class="dv">80</span>, <span class="at">date =</span> <span class="st">&quot;month&quot;</span>)</span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>op_f</span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; &lt;scr_operating&gt; target &quot;y&quot; | objective risk | higher_is_riskier | side event (from the high scores, score &gt;= cut)</span></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;   sample &#39;all&#39; | 4188 score values | 6 dates | economics: none</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;   sample &#39;all&#39; | 4200 score values | 6 dates | economics: none</span></span>
 <span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;   constraints: max_per_day 80</span></span>
 <span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; Optimum: cut 463.0245 | depth 10.4% (n 438) | rate 42.9% [38.3%, 47.6%] | capture 31.2% | value -</span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;   binding: max_per_day | shadow price - per additional case | next marginal rate 33.6%</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; Optimum: cut 465.2304 | depth 10.5% (n 443) | rate 43.6% [39.0%, 48.2%] | capture 32.1% | value -</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;   binding: max_per_day | shadow price - per additional case | next marginal rate 32.0%</span></span>
 <span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; Curve (selected rows)</span></span>
 <span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;     depth          cut      n_sel rate [lo, hi]             capture   lift  marginal          value     day_q feasible</span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt;      1.0%     497.4886         42 66.7% [51.7%, 79.4%]         4.7%   4.65     45.6%              -       8.5      yes</span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt;      5.0%     475.1601        210 47.6% [40.9%, 54.4%]        16.6%   3.32     42.1%              -      39.0      yes</span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt;     10.0%     463.7915        420 42.9% [38.2%, 47.6%]        29.9%   2.99     33.6%              -      78.0      yes</span></span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt;     10.4%     463.0245        438 42.9% [38.3%, 47.6%]        31.2%   2.99     33.6%              -      80.0      yes  &lt;- optimum</span></span>
-<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt;     20.0%      450.096        840 34.4% [31.3%, 37.7%]        48.0%   2.40     22.6%              -     152.0       no</span></span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt;     50.0%     423.8132      2,100 23.8% [22.0%, 25.7%]        83.1%   1.66     10.3%              -     358.5       no</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt;      1.0%     501.5061         42 64.3% [49.2%, 77.4%]         4.5%   4.49     51.9%              -      10.0      yes</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt;      5.0%      478.282        210 47.1% [40.5%, 53.9%]        16.4%   3.29     39.9%              -      39.5      yes</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt;     10.0%     466.5762        420 44.3% [39.6%, 49.1%]        30.9%   3.09     38.3%              -      75.5      yes</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt;     10.5%     465.2304        443 43.6% [39.0%, 48.2%]        32.1%   3.04     32.0%              -      80.0      yes  &lt;- optimum</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt;     20.0%     451.2608        840 36.4% [33.2%, 39.7%]        50.8%   2.54     26.4%              -     154.5       no</span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt;     50.0%     422.7305      2,100 23.6% [21.8%, 25.5%]        82.4%   1.65     12.0%              -     357.5       no</span></span>
 <span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt;    100.0%         -Inf      4,200 14.3% [13.3%, 15.4%]       100.0%   1.00      0.0%              -     700.0       no</span></span></code></pre></div>
 <p>Without economics the optimum is the deepest cut that fits the
 capacity, and <code>binding</code> names the constraint that stops it.
-The curve shows what the capacity costs: the optimum captures 31.2% of
+The curve shows what the capacity costs: the optimum captures 32.1% of
 the defaults, and the next score value beyond it still has a smoothed
-default rate of 33.6%, against an overall rate of 14.3%.</p>
+default rate of 32.0%, against an overall rate of 14.3%.</p>
 </div>
 <div id="churn-anchored-tiers-claims-and-a-budget" class="section level2">
 <h2>4. Churn: anchored tiers, claims and a budget</h2>
@@ -535,17 +532,17 @@ around the overall churn rate and above 50%.</p>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>ta</span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_study_tiers&gt; target &quot;churn&quot; | measure propensity | higher_is_riskier</span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;   anchored | 4 tiers requested, 4 achieved | fitted on &#39;train&#39;</span></span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt;   cuts: 432.3465, 456.9944, 486.6599</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt;   cuts: 436.6501, 460.3035, 488.9339</span></span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;   sample             n    events     rate     IV     PSI  tiers  monotone  distinct</span></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;   train          2,800       797   28.46%  0.761       -      4       yes       yes</span></span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;   holdout        1,400       424   30.29%  0.692  0.0008      4       yes       yes</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;   train          2,800       797   28.46%  0.776       -      4       yes       yes</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;   holdout        1,400       424   30.29%  0.749  0.0031      4       yes       yes</span></span>
 <span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; Tiers on &#39;holdout&#39; (event-richest first)</span></span>
 <span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;   tier label              score                        pct     rate [95% CI]               p_adj</span></span>
-<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;      4 01.high            [486.6599, Inf)            13.9%   65.46% [58.58%, 71.89%]       0.000</span></span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;      3 02.medium high     [456.9944, 486.6599)       34.1%   34.38% [30.22%, 38.73%]       0.001</span></span>
-<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt;      2 03.medium low      [432.3465, 456.9944)       31.7%   24.32% [20.51%, 28.47%]       0.000</span></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt;      1 04.low             [-Inf, 432.3465)           20.4%    8.77% [5.90%, 12.47%]            -</span></span></code></pre></div>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;      4 01.high            [488.9339, Inf)            13.6%   68.06% [61.22%, 74.37%]       0.000</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;      3 02.medium high     [460.3035, 488.9339)       29.1%   36.36% [31.80%, 41.12%]       0.000</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt;      2 03.medium low      [436.6501, 460.3035)       32.5%   24.18% [20.41%, 28.27%]       0.000</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt;      1 04.low             [-Inf, 436.6501)           24.8%   10.37% [7.50%, 13.91%]            -</span></span></code></pre></div>
 <p><code>scr_claims()</code> turns such statements into tests. Each
 claim names a group (a tier, a band or a score range), a direction and a
 rate; it is tested on the hold-out with an exact one-sided binomial
@@ -560,18 +557,18 @@ when they show the opposite and “not proven” otherwise.</p>
 <span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>cl</span>
 <span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; &lt;scr_claims&gt; target &quot;churn&quot; | objective propensity | sample &#39;holdout&#39; | level 95% (one-sided) | adjustment holm | average</span></span>
 <span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt;   claim                    group                              n     rate    bound claimed       p_adj  verdict</span></span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt;   high tier churns         high                             194    65.5%    59.7% &gt;= 50.0%     0.0000  supported</span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;   top of the score         score &gt;= 480                     278    60.4%    55.5% &gt;= 60.0%     0.4675  not proven</span></span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;   low tier is quiet        low                              285     8.8%    11.8% &lt;= 15.0%     0.0024  supported</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt;   high tier churns         high                             191    68.1%    62.3% &gt;= 50.0%     0.0000  supported</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;   top of the score         score &gt;= 480                     282    59.6%    54.7% &gt;= 60.0%     0.5833  not proven</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;   low tier is quiet        low                              347    10.4%    13.3% &lt;= 15.0%     0.0151  supported</span></span>
 <span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; On &#39;holdout&#39; (n = 194), rows in tier &#39;high&#39; had an event rate of 65.5% (95% one-sided lower bound</span></span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt;   59.7%); the claim &#39;high tier churns&#39; (rate &gt;= 50%) is supported.</span></span>
-<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; On &#39;holdout&#39; (n = 278), rows with score &gt;= 480 had an event rate of 60.4% (95% one-sided lower</span></span>
-<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt;   bound 55.5%); the claim &#39;top of the score&#39; (rate &gt;= 60%) is not proven.</span></span>
-<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt; On &#39;holdout&#39; (n = 285), rows in tier &#39;low&#39; had an event rate of 8.8% (95% one-sided upper bound</span></span>
-<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt;   11.8%); the claim &#39;low tier is quiet&#39; (rate &lt;= 15%) is supported.</span></span></code></pre></div>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; On &#39;holdout&#39; (n = 191), rows in tier &#39;high&#39; had an event rate of 68.1% (95% one-sided lower bound</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt;   62.3%); the claim &#39;high tier churns&#39; (rate &gt;= 50%) is supported.</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; On &#39;holdout&#39; (n = 282), rows with score &gt;= 480 had an event rate of 59.6% (95% one-sided lower</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt;   bound 54.7%); the claim &#39;top of the score&#39; (rate &gt;= 60%) is not proven.</span></span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt; On &#39;holdout&#39; (n = 347), rows in tier &#39;low&#39; had an event rate of 10.4% (95% one-sided upper bound</span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt;   13.3%); the claim &#39;low tier is quiet&#39; (rate &lt;= 15%) is supported.</span></span></code></pre></div>
 <p>The claim on the top of the score shows the difference between a
-point rate and a statement: the observed rate is 60.4% against a claim
+point rate and a statement: the observed rate is 59.6% against a claim
 of 60%, so the one-sided lower bound sits below the claim and the claim
 is not proven.</p>
 <p>A rate of a group is an average. <code>type = &quot;floor&quot;</code> tests
@@ -588,16 +585,16 @@ group, not for each customer.</p>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>fl<span class="sc">$</span>table[, .(name, group, score_lo, score_hi, n, rate, bound, verdict)]</span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt;                 name        group score_lo score_hi     n      rate     bound</span></span>
 <span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt;               &lt;char&gt;       &lt;char&gt;    &lt;num&gt;    &lt;num&gt; &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt; 1:  high tier churns         high 486.6599 496.8521    79 0.5569620 0.4645748</span></span>
-<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; 2:  top of the score score &gt;= 480 480.0000 483.7317    46 0.4782609 0.3604868</span></span>
-<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; 3: low tier is quiet          low 430.0975 432.3465    18 0.2222222 0.4082341</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt; 1:  high tier churns         high 488.9339 497.6599    74 0.6756757 0.5821966</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; 2:  top of the score score &gt;= 480 480.0000 481.8271    28 0.4285714 0.2848229</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; 3: low tier is quiet          low 434.0456 436.6501    50 0.2000000 0.3043864</span></span>
 <span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt;       verdict</span></span>
 <span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt;        &lt;char&gt;</span></span>
-<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 1: not proven</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 1:  supported</span></span>
 <span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; 2: not proven</span></span>
 <span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; 3: not proven</span></span></code></pre></div>
 <p>An average can be supported while its floor is not: on the tier
-“high”, the average claim is supported but its floor is not proven,
+“high”, the average claim is supported but its floor is supported,
 because the customers at the low end of the tier churn less than the
 tier as a whole.</p>
 <p>A retention campaign has a gain per event reached (a churner who gets
@@ -607,10 +604,10 @@ of the campaign along the score within the budget and reports the shadow
 price, what one more contact beyond the optimum would be worth.</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>op_c <span class="ot">&lt;-</span> <span class="fu">scr_operating</span>(churn, <span class="at">gain_event =</span> <span class="dv">100</span>, <span class="at">cost_select =</span> <span class="dv">20</span>, <span class="at">budget =</span> <span class="dv">3000</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>op_c<span class="sc">$</span>optimum[, .(cut, depth, n_sel, rate_sel, value, binding, shadow_price)]</span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;         cut     depth n_sel  rate_sel value binding shadow_price</span></span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;       &lt;num&gt;     &lt;num&gt; &lt;num&gt;     &lt;num&gt; &lt;num&gt;  &lt;char&gt;        &lt;num&gt;</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 1: 492.3036 0.1042857   146 0.6986301  7280  budget     37.14286</span></span></code></pre></div>
-<p>The binding constraint is the budget, and the shadow price of 37.1
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;         cut     depth n_sel rate_sel value binding shadow_price</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;       &lt;num&gt;     &lt;num&gt; &lt;num&gt;    &lt;num&gt; &lt;num&gt;  &lt;char&gt;        &lt;num&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 1: 493.2921 0.1071429   150     0.68  7200  budget     44.10256</span></span></code></pre></div>
+<p>The binding constraint is the budget, and the shadow price of 44.1
 per contact is positive: the next contacts would still pay, so the
 budget, not the score, limits the campaign.</p>
 </div>
@@ -628,51 +625,51 @@ and the overlap of the customers each score puts first.</p>
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>cx</span>
 <span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; &lt;scr_score_cross&gt; A &quot;credit&quot; (risk, higher_is_safer) | B &quot;churn&quot; (propensity, higher_is_riskier)</span></span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt;   1,400 rows | outcomes: default, churned | bands: A tiers, B tiers</span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;   association (raw scores): Spearman -0.432, Kendall tau-b -0.299 | oriented to the event-rich ends: 0.432, 0.299</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;   association (raw scores): Spearman -0.455, Kendall tau-b -0.314 | oriented to the event-rich ends: 0.455, 0.314</span></span>
 <span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; Share of rows</span></span>
 <span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt;   A \ B                           B1        B2        B3        B4     total</span></span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt;   A1 very low                  13.4%     17.1%     11.1%      2.4%     43.9%</span></span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt;   A2 low                        3.2%      7.1%      7.6%      1.8%     19.6%</span></span>
-<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt;   A3 medium                     2.9%      6.4%      9.7%      4.6%     23.6%</span></span>
-<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt;   A4 high                       0.8%      0.6%      4.0%      2.1%      7.5%</span></span>
-<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a><span class="co">#&gt;   A5 very high                  0.1%      0.4%      1.7%      3.1%      5.4%</span></span>
-<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a><span class="co">#&gt;   total                        20.4%     31.7%     34.1%     13.9%    100.0%</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt;   A1 very low                  12.9%     10.9%      5.3%      1.1%     30.1%</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt;   A2 low                        4.5%      5.6%      4.1%      1.1%     15.3%</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt;   A3 medium                     5.1%      9.9%      9.8%      3.4%     28.2%</span></span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt;   A4 high                       1.9%      4.4%      5.3%      3.8%     15.4%</span></span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a><span class="co">#&gt;   A5 very high                  0.5%      1.6%      4.6%      4.3%     11.0%</span></span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a><span class="co">#&gt;   total                        24.8%     32.5%     29.1%     13.6%    100.0%</span></span>
 <span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a><span class="co">#&gt; Event rate of &quot;default&quot;</span></span>
 <span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a><span class="co">#&gt;   A \ B                           B1        B2        B3        B4     total</span></span>
-<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a><span class="co">#&gt;   A1 very low                   2.7%      5.0%      7.1%      9.1%      5.0%</span></span>
-<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a><span class="co">#&gt;   A2 low                        8.9%     12.1%      9.4%     24.0%     11.6%</span></span>
-<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a><span class="co">#&gt;   A3 medium                    10.0%     18.9%     25.0%     32.8%     23.0%</span></span>
-<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a><span class="co">#&gt;   A4 high                      18.2%     33.3%     42.9%     34.5%     37.1%</span></span>
-<span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a><span class="co">#&gt;   A5 very high                 50.0%     33.3%     37.5%     30.2%     33.3%</span></span>
-<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a><span class="co">#&gt;   total                         5.6%     10.4%     18.4%     27.3%     14.5%</span></span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a><span class="co">#&gt;   A1 very low                   1.1%      7.2%      1.4%      6.7%      3.6%</span></span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a><span class="co">#&gt;   A2 low                        3.2%     11.5%      6.9%     13.3%      7.9%</span></span>
+<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a><span class="co">#&gt;   A3 medium                     9.9%     12.9%     17.5%     29.2%     15.9%</span></span>
+<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a><span class="co">#&gt;   A4 high                      26.9%     21.0%     27.0%     32.1%     26.5%</span></span>
+<span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a><span class="co">#&gt;   A5 very high                 14.3%     26.1%     37.5%     33.3%     33.1%</span></span>
+<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a><span class="co">#&gt;   total                         5.5%     12.5%     17.9%     28.3%     14.5%</span></span>
 <span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a><span class="co">#&gt; Event rate of &quot;churned&quot;</span></span>
 <span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a><span class="co">#&gt;   A \ B                           B1        B2        B3        B4     total</span></span>
-<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a><span class="co">#&gt;   A1 very low                   6.4%     18.8%     19.4%     60.6%     17.4%</span></span>
-<span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a><span class="co">#&gt;   A2 low                       15.6%     27.3%     39.6%     56.0%     32.7%</span></span>
-<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a><span class="co">#&gt;   A3 medium                    12.5%     30.0%     37.5%     60.9%     37.0%</span></span>
-<span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a><span class="co">#&gt;   A4 high                       0.0%     44.4%     42.9%     79.3%     48.6%</span></span>
-<span id="cb12-35"><a href="#cb12-35" tabindex="-1"></a><span class="co">#&gt;   A5 very high                 50.0%     83.3%     70.8%     72.1%     72.0%</span></span>
-<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a><span class="co">#&gt;   total                         8.8%     24.3%     34.4%     65.5%     30.3%</span></span>
+<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a><span class="co">#&gt;   A1 very low                   7.2%     16.3%     20.3%     46.7%     14.2%</span></span>
+<span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a><span class="co">#&gt;   A2 low                       11.1%     21.8%     25.9%     60.0%     22.4%</span></span>
+<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a><span class="co">#&gt;   A3 medium                    16.9%     29.5%     35.8%     66.7%     33.9%</span></span>
+<span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a><span class="co">#&gt;   A4 high                      11.5%     25.8%     43.2%     67.9%     40.5%</span></span>
+<span id="cb12-35"><a href="#cb12-35" tabindex="-1"></a><span class="co">#&gt;   A5 very high                 14.3%     47.8%     57.8%     76.7%     61.7%</span></span>
+<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a><span class="co">#&gt;   total                        10.4%     24.2%     36.4%     68.1%     30.3%</span></span>
 <span id="cb12-37"><a href="#cb12-37" tabindex="-1"></a><span class="co">#&gt;   B bands: B1 low, B2 medium low, B3 medium high, B4 high</span></span>
 <span id="cb12-38"><a href="#cb12-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-39"><a href="#cb12-39" tabindex="-1"></a><span class="co">#&gt; Overlap (each score selects from its event-rich end)</span></span>
 <span id="cb12-40"><a href="#cb12-40" tabindex="-1"></a><span class="co">#&gt;    depth  share_a  share_b       n_a       n_b      both    A only    B only  Jaccard</span></span>
-<span id="cb12-41"><a href="#cb12-41" tabindex="-1"></a><span class="co">#&gt;     5.0%     5.0%     5.0%        70        70        17        53        53    0.138</span></span>
+<span id="cb12-41"><a href="#cb12-41" tabindex="-1"></a><span class="co">#&gt;     5.0%     5.0%     5.0%        70        70        22        48        48    0.186</span></span>
 <span id="cb12-42"><a href="#cb12-42" tabindex="-1"></a><span class="co">#&gt;    10.0%    10.0%    10.0%       140       140        45        95        95    0.191</span></span>
-<span id="cb12-43"><a href="#cb12-43" tabindex="-1"></a><span class="co">#&gt;    20.0%    20.0%    20.0%       280       280       125       155       155    0.287</span></span>
+<span id="cb12-43"><a href="#cb12-43" tabindex="-1"></a><span class="co">#&gt;    20.0%    20.0%    20.0%       280       280       132       148       148    0.308</span></span>
 <span id="cb12-44"><a href="#cb12-44" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-45"><a href="#cb12-45" tabindex="-1"></a><span class="co">#&gt; Event rate of each set (B only = swap-in, A only = swap-out)</span></span>
 <span id="cb12-46"><a href="#cb12-46" tabindex="-1"></a><span class="co">#&gt;    depth outcome              A         B      both    A only    B only</span></span>
-<span id="cb12-47"><a href="#cb12-47" tabindex="-1"></a><span class="co">#&gt;     5.0% churned          71.4%     75.7%     76.5%     69.8%     75.5%</span></span>
-<span id="cb12-48"><a href="#cb12-48" tabindex="-1"></a><span class="co">#&gt;    10.0% churned          64.3%     69.3%     77.8%     57.9%     65.3%</span></span>
-<span id="cb12-49"><a href="#cb12-49" tabindex="-1"></a><span class="co">#&gt;    20.0% churned          52.9%     60.4%     68.0%     40.6%     54.2%</span></span>
-<span id="cb12-50"><a href="#cb12-50" tabindex="-1"></a><span class="co">#&gt;     5.0% default          34.3%     30.0%     35.3%     34.0%     28.3%</span></span>
-<span id="cb12-51"><a href="#cb12-51" tabindex="-1"></a><span class="co">#&gt;    10.0% default          35.7%     27.9%     31.1%     37.9%     26.3%</span></span>
-<span id="cb12-52"><a href="#cb12-52" tabindex="-1"></a><span class="co">#&gt;    20.0% default          31.4%     25.7%     32.8%     30.3%     20.0%</span></span></code></pre></div>
-<p>The oriented association (Spearman 0.43) is positive: the customers
+<span id="cb12-47"><a href="#cb12-47" tabindex="-1"></a><span class="co">#&gt;     5.0% churned          68.6%     74.3%     68.2%     68.8%     77.1%</span></span>
+<span id="cb12-48"><a href="#cb12-48" tabindex="-1"></a><span class="co">#&gt;    10.0% churned          63.6%     67.9%     75.6%     57.9%     64.2%</span></span>
+<span id="cb12-49"><a href="#cb12-49" tabindex="-1"></a><span class="co">#&gt;    20.0% churned          55.7%     60.0%     72.0%     41.2%     49.3%</span></span>
+<span id="cb12-50"><a href="#cb12-50" tabindex="-1"></a><span class="co">#&gt;     5.0% default          35.7%     30.0%     40.9%     33.3%     25.0%</span></span>
+<span id="cb12-51"><a href="#cb12-51" tabindex="-1"></a><span class="co">#&gt;    10.0% default          35.0%     27.1%     35.6%     34.7%     23.2%</span></span>
+<span id="cb12-52"><a href="#cb12-52" tabindex="-1"></a><span class="co">#&gt;    20.0% default          32.9%     25.7%     34.1%     31.8%     18.2%</span></span></code></pre></div>
+<p>The oriented association (Spearman 0.45) is positive: the customers
 the credit score calls risky tend to be those the churn score calls
 likely to leave. The overlap table says how far that goes at the top of
 each score, and the rates of the “A only” and “B only” sets say what
@@ -690,36 +687,36 @@ exactly.</p>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>ms</span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_mix_shift&gt; target &quot;default&quot; | objective risk | higher_is_safer</span></span>
 <span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt;   base &#39;train&#39; | 5 bands frozen on the base | 1 comparison</span></span>
-<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt;   holdout      rate 14.2% -&gt; 14.5% (+0.25 pp): mix -0.35 pp, rate +0.60 pp | PSI 0.0027 (critical 0.0102)</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt;   holdout      rate 14.2% -&gt; 14.5% (+0.25 pp): mix -0.36 pp, rate +0.61 pp | PSI 0.0083 (critical 0.0102)</span></span>
 <span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; Largest band effects on &#39;holdout&#39; (p_adj: Holm-adjusted test of the band rate)</span></span>
 <span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt;   band score                               share               rate        mix       rate      total   p_adj</span></span>
-<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt;      1 [-Inf, 523.5026)           20.0% -&gt; 18.2%     36.1% -&gt; 31.4%   -0.60 pp   -0.90 pp   -1.50 pp   0.955</span></span>
-<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt;      2 [523.5026, 542.0923)       20.0% -&gt; 20.6%     18.8% -&gt; 21.9%   +0.12 pp   +0.63 pp   +0.75 pp   0.955</span></span>
-<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt;      3 [542.0923, 557.7648)       20.0% -&gt; 21.4%      9.1% -&gt; 11.7%   +0.14 pp   +0.54 pp   +0.68 pp   0.955</span></span>
-<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt;      4 [557.7648, 576.5187)       20.0% -&gt; 19.8%       4.8% -&gt; 5.8%   -0.01 pp   +0.19 pp   +0.18 pp   1.000</span></span>
-<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="co">#&gt;      5 [576.5187, Inf)            20.0% -&gt; 20.1%       2.5% -&gt; 3.2%   +0.00 pp   +0.14 pp   +0.14 pp   1.000</span></span></code></pre></div>
-<p>Of the change of +0.25 percentage points, -0.35 come from the mix and
-+0.60 from the band rates; 0 band(s) changed their rate significantly
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt;      1 [-Inf, 522.3293)           20.0% -&gt; 18.0%     38.6% -&gt; 32.9%   -0.72 pp   -1.07 pp   -1.79 pp   0.494</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt;      3 [542.5473, 560.7045)       20.0% -&gt; 22.7%     10.0% -&gt; 14.2%   +0.33 pp   +0.89 pp   +1.21 pp   0.320</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt;      2 [522.3293, 542.5473)       20.0% -&gt; 20.7%     16.2% -&gt; 17.6%   +0.12 pp   +0.27 pp   +0.39 pp   1.000</span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt;      4 [560.7045, 580.3126)       20.0% -&gt; 17.9%       4.3% -&gt; 6.4%   -0.11 pp   +0.40 pp   +0.29 pp   0.612</span></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="co">#&gt;      5 [580.3126, Inf)            20.0% -&gt; 20.6%       2.1% -&gt; 2.8%   +0.02 pp   +0.13 pp   +0.14 pp   1.000</span></span></code></pre></div>
+<p>Of the change of +0.25 percentage points, -0.36 come from the mix and
++0.61 from the band rates; 0 band(s) changed their rate significantly
 after the Holm adjustment, and the PSI of the band shares sits below its
 critical value. With <code>by</code>, every period is compared with the
 base, here the first month of the scored rows:</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">scr_mix_shift</span>(credit, <span class="at">by =</span> <span class="st">&quot;date&quot;</span>, <span class="at">n_bands =</span> <span class="dv">5</span>)<span class="sc">$</span>summary[</span>
 <span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  , .(group, rate_base, rate_cmp, delta, mix_total, rate_total, psi)]</span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="co">#&gt;         group rate_base  rate_cmp        delta     mix_total    rate_total</span></span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt;        &lt;char&gt;     &lt;num&gt;     &lt;num&gt;        &lt;num&gt;         &lt;num&gt;         &lt;num&gt;</span></span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt; 1: 2026-02-01 0.1414286 0.1457143  0.004285714 -2.762334e-04  0.0045619477</span></span>
-<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; 2: 2026-03-01 0.1414286 0.1371429 -0.004285714  1.721942e-05 -0.0043029337</span></span>
-<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt; 3: 2026-04-01 0.1414286 0.1457143  0.004285714 -9.430080e-03  0.0137157940</span></span>
-<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt; 4: 2026-05-01 0.1414286 0.1400000 -0.001428571 -1.060643e-03 -0.0003679283</span></span>
-<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt; 5: 2026-06-01 0.1414286 0.1500000  0.008571429 -9.716728e-03  0.0182881565</span></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="co">#&gt;         group rate_base  rate_cmp        delta    mix_total    rate_total</span></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt;        &lt;char&gt;     &lt;num&gt;     &lt;num&gt;        &lt;num&gt;        &lt;num&gt;         &lt;num&gt;</span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt; 1: 2026-02-01 0.1414286 0.1457143  0.004285714 -0.001427099  0.0057128131</span></span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; 2: 2026-03-01 0.1414286 0.1371429 -0.004285714  0.003493551 -0.0077792654</span></span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt; 3: 2026-04-01 0.1414286 0.1457143  0.004285714 -0.008019034  0.0123047482</span></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt; 4: 2026-05-01 0.1414286 0.1400000 -0.001428571 -0.002078809  0.0006502379</span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt; 5: 2026-06-01 0.1414286 0.1500000  0.008571429 -0.005025816  0.0135972442</span></span>
 <span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt;            psi</span></span>
 <span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co">#&gt;          &lt;num&gt;</span></span>
-<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt; 1: 0.002097308</span></span>
-<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt; 2: 0.005328688</span></span>
-<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt; 3: 0.013627112</span></span>
-<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt; 4: 0.006771972</span></span>
-<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt; 5: 0.009641191</span></span></code></pre></div>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt; 1: 0.020757921</span></span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt; 2: 0.005774612</span></span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt; 3: 0.009339219</span></span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt; 4: 0.015254977</span></span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt; 5: 0.007910566</span></span></code></pre></div>
 </div>
 <div id="one-score-many-segments" class="section level2">
 <h2>7. One score, many segments</h2>
@@ -737,11 +734,11 @@ too few events to say.</p>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_segments&gt; target &quot;default&quot; | objective risk | higher_is_safer | segments of &#39;ds_channel&#39;</span></span>
 <span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt;   tolerances: AUC 0.03, offset 0.25, slope 0.25 | fewest events 20 | level 95%</span></span>
 <span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="co">#&gt; Pooled: n 1,400 | rate 14.5% | AUC 0.7394 | equal AUC across 3 segments: chi-square 1.17 (df 2), p 0.5577</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="co">#&gt; Pooled: n 1,400 | rate 14.5% | AUC 0.7320 | equal AUC across 3 segments: chi-square 1.14 (df 2), p 0.5649</span></span>
 <span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">#&gt;   segment                n     rate AUC [lo, hi]                 PSI O/E [lo, hi]          offset slope ratio  action</span></span>
-<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt;   APP                  701    17.1% 0.7184 [0.671, 0.766]     0.0357 1.05 [0.89, 1.23]      +0.06        0.92  shared</span></span>
-<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt;   STORE                267    12.0% 0.7383 [0.647, 0.829]     0.0955 1.03 [0.73, 1.40]      +0.03        1.00  shared</span></span>
-<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt;   WEB                  432    11.8% 0.7636 [0.697, 0.831]     0.0304 0.89 [0.68, 1.14]      -0.13        1.14  shared</span></span></code></pre></div>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt;   APP                  701    17.1% 0.7113 [0.663, 0.760]     0.0313 1.05 [0.89, 1.23]      +0.06        0.90  shared</span></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt;   STORE                267    12.0% 0.7315 [0.645, 0.818]     0.0829 1.00 [0.71, 1.37]      +0.01        1.02  shared</span></span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt;   WEB                  432    11.8% 0.7569 [0.688, 0.826]     0.0248 0.89 [0.68, 1.14]      -0.13        1.15  shared</span></span></code></pre></div>
 <p>The test of equal AUC has a p-value of 0.56, and the O/E intervals
 all cover 1: the hold-out gives no reason to treat a channel apart.</p>
 </div>
@@ -777,13 +774,13 @@ returns the plain labels.</p>
 <span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="co">#&gt;    score  tier   tier_label</span></span>
 <span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="co">#&gt;    &lt;num&gt; &lt;int&gt;       &lt;char&gt;</span></span>
 <span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt; 1:   495     5 01.very high</span></span>
-<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt; 2:   520     3    03.medium</span></span>
-<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt; 3:   560     1  05.very low</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt; 2:   520     4      02.high</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt; 3:   560     2       04.low</span></span>
 <span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>sql <span class="ot">&lt;-</span> <span class="fu">scr_sql</span>(tr, <span class="at">table =</span> <span class="st">&quot;scored&quot;</span>, <span class="at">dialect =</span> <span class="st">&quot;postgres&quot;</span>)</span>
 <span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="fu">substr</span>(sql[<span class="dv">9</span>], <span class="dv">1</span>, <span class="dv">80</span>)</span>
-<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt; [1] &quot;    CASE WHEN s.score IS NULL THEN NULL WHEN s.score &lt; 500 THEN 5 WHEN s.score &lt;&quot;</span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt; [1] &quot;    CASE WHEN s.score IS NULL THEN NULL WHEN s.score &lt; 510 THEN 5 WHEN s.score &lt;&quot;</span></span>
 <span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="fu">substr</span>(sql[<span class="dv">10</span>], <span class="dv">1</span>, <span class="dv">80</span>)</span>
-<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; [1] &quot;    CASE WHEN s.score IS NULL THEN NULL WHEN s.score &lt; 500 THEN &#39;01.very high&#39; W&quot;</span></span></code></pre></div>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; [1] &quot;    CASE WHEN s.score IS NULL THEN NULL WHEN s.score &lt; 510 THEN &#39;01.very high&#39; W&quot;</span></span></code></pre></div>
 <p><code>scr_export()</code> writes
 <code>study_tiers_&lt;target&gt;.xlsx</code>,
 <code>claims_&lt;target&gt;.xlsx</code>,

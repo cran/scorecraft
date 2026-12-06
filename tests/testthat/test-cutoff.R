@@ -8,7 +8,14 @@ test_that("the cut-off sweep freezes the cuts on train and behaves monotonically
   expect_true(all(diff(h$pct_safe) <= 0))            # higher cut, fewer approved
   expect_true(all(diff(h$events_avoided_pct) >= 0))  # higher cut, more events avoided
   expect_true(all(h$ks_at_cut >= 0 & h$ks_at_cut <= 1))
-  expect_equal(max(h$ks_at_cut), scr_score_metrics(sc)[sample == "holdout", ks], tolerance = 0.06)
+  # the KS is the supremum over every cut, so a grid can only fall short of it;
+  # a fine grid gets close, a 10-point grid may miss the best cut
+  # the slack covers rounding: the two sides of a cut are accumulated separately
+  ks_h <- scr_score_metrics(sc)[sample == "holdout", ks]
+  expect_lte(max(h$ks_at_cut), ks_h + 1e-8)
+  h50 <- scr_cutoff(sc, n_cuts = 50)$table[sample == "holdout"]
+  expect_lte(max(h50$ks_at_cut), ks_h + 1e-8)
+  expect_equal(max(h50$ks_at_cut), ks_h, tolerance = 0.06)
   ct2 <- scr_cutoff(sc, cuts = c(520, 560))
   expect_equal(unique(ct2$table$cut), c(520, 560))
   expect_output(print(ct), "frozen on train")

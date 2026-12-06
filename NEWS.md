@@ -1,3 +1,10 @@
+# scorecraft 0.3.3
+
+* The test of `scr_cutoff()` checks that the KS at any cut does not exceed
+  the hold-out KS and that a 50-point grid of cuts comes close to it, which
+  holds for any bins fitted by 'OptimalBinningWoE'. No change to the
+  functions of the package.
+
 # scorecraft 0.3.2
 
 * New score studies, computed from one pass over the scored rows into a

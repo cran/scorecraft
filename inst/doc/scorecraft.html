@@ -420,7 +420,7 @@ dropped so that it cannot become a candidate.</p>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>res</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; &lt;scr_result&gt; target &quot;default&quot;</span></span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   4,200 rows (train 2,800 / hold-out 1,400) | split out-of-time at 2026-05-01</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;   event: 14.25% on train, 14.50% on hold-out | 0.7s</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;   event: 14.25% on train, 14.50% on hold-out | 0.5s</span></span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;   convention: risk (target=1 is the bad case)</span></span>
 <span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; Funnel</span></span>
@@ -433,16 +433,16 @@ dropped so that it cannot become a candidate.</p>
 <span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;   6. consensus      12 #########</span></span>
 <span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; Approved: 12</span></span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;    1. vl_score_01                                  IV  0.346  KS 0.198</span></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;    2. vl_score_02                                  IV  0.172  KS 0.156</span></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;    3. vl_score_04                                  IV  0.124  KS 0.120</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;    1. vl_score_01                                  IV  0.396  KS 0.267</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;    2. vl_redundant                                 IV  0.180  KS 0.160</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;    3. vl_score_04                                  IV  0.128  KS 0.131</span></span>
 <span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt;    4. ds_band                                      IV  0.081  KS 0.110</span></span>
 <span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt;    5. vl_late                                      IV  0.071  KS 0.120</span></span>
 <span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt;   ... (+7) - scr_selected() for the list</span></span>
 <span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt; Models (hold-out)</span></span>
-<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt;   glmnet    AUC 0.7345 [0.7028, 0.7723]  KS 0.3842</span></span>
-<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt;   xgboost   AUC 0.7375 [0.7065, 0.7762]  KS 0.3695</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt;   glmnet    AUC 0.7267 [0.6893, 0.7663]  KS 0.3335</span></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt;   xgboost   AUC 0.7294 [0.6859, 0.7716]  KS 0.3540</span></span>
 <span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt; Warnings</span></span>
 <span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt;   - 3 derived flag(s) outside the deliverable by policy (allow_derived_final)</span></span></code></pre></div>
@@ -470,14 +470,14 @@ at and why. No candidate is dropped from the report.</p>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;          07.approved </span></span>
 <span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;                   12</span></span>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">scr_funnel</span>(res, <span class="at">only_selected =</span> <span class="cn">TRUE</span>)[, .(feature, total_iv, iv_holdout, ks, psi, psi_flag_adjusted)])</span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;        feature   total_iv iv_holdout        ks         psi psi_flag_adjusted</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;         &lt;char&gt;      &lt;num&gt;      &lt;num&gt;     &lt;num&gt;       &lt;num&gt;            &lt;char&gt;</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; 1: vl_score_01 0.34639015 0.28772640 0.1981484 0.006635574            stable</span></span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; 2: vl_score_02 0.17206972 0.12336796 0.1564626 0.005346830            stable</span></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; 3: vl_score_04 0.12430307 0.11773607 0.1199427 0.003216554            stable</span></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; 4:     ds_band 0.08054551 0.07804157 0.1100565 0.001317467            stable</span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; 5:     vl_late 0.07109472 0.06384879 0.1201400 0.104196466             shift</span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; 6:   ds_region 0.08464808 0.09714339 0.1141337 0.006365199            stable</span></span></code></pre></div>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;         feature   total_iv iv_holdout        ks         psi psi_flag_adjusted</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;          &lt;char&gt;      &lt;num&gt;      &lt;num&gt;     &lt;num&gt;       &lt;num&gt;            &lt;char&gt;</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; 1:  vl_score_01 0.39649591 0.28622340 0.2669136 0.002979283            stable</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; 2: vl_redundant 0.18021640 0.11464995 0.1603279 0.006635318            stable</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; 3:  vl_score_04 0.12758455 0.13524382 0.1314365 0.003063543            stable</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; 4:      ds_band 0.08054551 0.07804157 0.1100565 0.001317467            stable</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; 5:      vl_late 0.07110010 0.06407538 0.1201400 0.102676704             shift</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; 6:    ds_region 0.08464808 0.09714339 0.1141337 0.006365199            stable</span></span></code></pre></div>
 <p><code>vl_late</code> is approved, but its PSI between train and
 hold-out is already flagged as a shift. Section 8 shows where that comes
 from.</p>
@@ -493,28 +493,28 @@ is the subject of the alignment vignette.</p>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>sc</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_scorecard&gt; target &quot;default&quot; | 12 variables | higher_is_safer</span></span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt;   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;   score = 491.1967 + -26.3189 * logit | base_points = 538</span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;   train    n 2,800   AUC 0.7856 [0.7662, 0.8070]  KS 0.4411  Gini 0.5713</span></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt;   holdout  n 1,400   AUC 0.7394 [0.7066, 0.7770]  KS 0.3889  Gini 0.4788</span></span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;   score PSI (hold-out): 0.0069 - fixed: stable | adjusted (0.0181): stable</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;   score = 489.3836 + -27.4328 * logit | base_points = 539</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;   train    n 2,800   AUC 0.7936 [0.7805, 0.8151]  KS 0.4456  Gini 0.5871</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt;   holdout  n 1,400   AUC 0.7320 [0.6987, 0.7704]  KS 0.3553  Gini 0.4640</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;   score PSI (hold-out): 0.0191 - fixed: stable | adjusted (0.0181): shift</span></span>
 <span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; Points (first rows)</span></span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (-Inf;33.360000]             -2.063      61</span></span>
-<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (33.360000;38.150000]        -0.731      22</span></span>
-<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (38.150000;44.240000]        -0.658      20</span></span>
-<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (44.240000;48.060000]        -0.523      16</span></span>
-<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (48.060000;63.940000]         0.040      -1</span></span>
-<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (63.940000;72.610000]         0.704     -21</span></span>
-<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (72.610000;+Inf]              0.996     -30</span></span>
-<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt;   vl_score_02                  (-Inf;40.880000]             -0.824      22</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (-Inf;33.360000]             -2.063      65</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (33.360000;48.060000]        -0.620      19</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (48.060000;53.880000]        -0.430      13</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (53.880000;57.400000]         0.152      -5</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (57.400000;59.750000]         0.314     -10</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (59.750000;63.940000]         0.373     -12</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (63.940000;+Inf]              0.796     -25</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 (-Inf;42.780000]             -0.828      23</span></span>
 <span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt;   ... (+56 rows)</span></span>
 <span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="fu">all</span>(sc<span class="sc">$</span>sign_check<span class="sc">$</span>coef <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
 <span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
 <span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="fu">scr_score_metrics</span>(sc)[, .(sample, auc, auc_lo, auc_hi, ks, gini)]</span>
 <span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt;     sample       auc    auc_lo    auc_hi        ks      gini</span></span>
 <span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt;     &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="co">#&gt; 1:   train 0.7856428 0.7662170 0.8069608 0.4411466 0.5712856</span></span>
-<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co">#&gt; 2: holdout 0.7394060 0.7066284 0.7770357 0.3889033 0.4788120</span></span></code></pre></div>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="co">#&gt; 1:   train 0.7935697 0.7805241 0.8151222 0.4456476 0.5871394</span></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co">#&gt; 2: holdout 0.7320065 0.6986775 0.7704350 0.3553136 0.4640131</span></span></code></pre></div>
 <p>Every discrimination figure carries a bootstrap interval. The
 hold-out figures, not the training ones, are the ones to quote.</p>
 </div>
@@ -530,19 +530,19 @@ score.</p>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>ct</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_cutoff&gt; target &quot;default&quot; | 8 cuts frozen on train | safe side: high score</span></span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;        cut     %safe    ev.safe   ev.risky   ev.avoid       KS</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt;      511.6     90.2%     12.19%     35.77%      24.1%    0.168</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;      525.6     80.0%     10.27%     31.43%      43.3%    0.273</span></span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt;      536.6     68.0%      8.09%     28.12%      62.1%    0.352</span></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt;      546.0     55.6%      6.68%     24.32%      74.4%    0.351</span></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;      554.1     45.3%      5.21%     22.19%      83.7%    0.340</span></span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;      563.8     32.6%      3.28%     19.94%      92.6%    0.295</span></span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt;      573.8     22.0%      3.57%     17.58%      94.6%    0.194</span></span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt;      588.0     12.1%      2.96%     16.08%      97.5%    0.112</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt;      509.9     89.1%     12.19%     33.33%      25.1%    0.166</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;      524.9     79.0%      9.67%     32.65%      47.3%    0.307</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt;      536.4     67.8%      8.54%     27.05%      60.1%    0.326</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt;      546.6     56.6%      7.45%     23.68%      70.9%    0.322</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;      556.9     42.8%      5.01%     21.60%      85.2%    0.328</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;      566.8     32.6%      3.95%     19.60%      91.1%    0.277</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt;      578.2     22.6%      3.15%     17.82%      95.1%    0.207</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt;      592.9     13.1%      2.73%     16.27%      97.5%    0.124</span></span>
 <span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>ct<span class="sc">$</span>table[cut <span class="sc">==</span> ct<span class="sc">$</span>cuts[<span class="dv">4</span>], .(sample, cut, pct_safe, event_rate_safe, events_avoided_pct, ks_at_cut)]</span>
 <span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt;     sample   cut  pct_safe event_rate_safe events_avoided_pct ks_at_cut</span></span>
 <span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt;     &lt;char&gt; &lt;num&gt;     &lt;num&gt;           &lt;num&gt;              &lt;num&gt;     &lt;num&gt;</span></span>
-<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; 1:   train   546 0.5560714      0.04881182          0.8095238 0.4263501</span></span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; 2: holdout   546 0.5564286      0.06675225          0.7438424 0.3511941</span></span></code></pre></div>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; 1:   train 546.6 0.5550000      0.04697555          0.8170426 0.4338689</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; 2: holdout 546.6 0.5657143      0.07449495          0.7093596 0.3217238</span></span></code></pre></div>
 <p><code>%safe</code> is the approval rate, <code>ev.safe</code> and
 <code>ev.risky</code> the event rates on each side, and
 <code>ev.avoid</code> the share of all events that fall on the risky
@@ -565,30 +565,30 @@ rest is declined; <code>decisions</code> imposes a policy by hand.</p>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_strategy&gt; target &quot;default&quot; | objective risk | rule breakeven | sample holdout</span></span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt;   break-even event rate: 19.35% (revenue 1080, loss 4500)</span></span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;   band                       vol%    event log_odds decision     EP/acct       profit</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;   (590, Inf]                11.2%    3.18%   -1.640 approve       902.29       141660</span></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;   (577,590]                  8.9%    3.23%   -1.627 approve       900.00       111600</span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;   (567,577]                  9.1%    3.91%   -1.428 approve       862.03       110340</span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;   (558,567]                 10.6%    7.38%   -0.755 approve       668.05        99540</span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;   (550,558]                 10.6%   12.16%   -0.203 approve       401.35        59400</span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;   (542,550]                 10.8%   11.26%   -0.290 approve       451.79        68220</span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;   (533,542]                 10.6%   17.45%    0.220 approve       106.31        15840</span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;   (524,533]                  9.9%   26.62%    0.760 decline      -405.32       -56340</span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;   (510,524]                  9.1%   27.34%    0.797 decline      -445.78       -57060</span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt;   [-Inf,510]                 9.1%   35.43%    1.174 decline      -897.17      -113940</span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt;   event and non-event distributions cross at score 542.1 (KS 0.370)</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;   (595, Inf]                12.0%    2.98%   -1.710 approve       913.93       153540</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;   (580,595]                  8.6%    2.48%   -1.898 approve       941.65       113940</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;   (571,580]                  8.9%    5.65%   -1.042 approve       765.00        94860</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;   (561,571]                  9.1%    7.09%   -0.799 approve       684.57        86940</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;   (551,561]                 11.6%   12.96%   -0.130 approve       356.67        57780</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;   (543,551]                 11.1%   15.38%    0.070 approve       221.54        34560</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;   (533,543]                  9.0%   15.87%    0.107 approve       194.29        24480</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;   (522,533]                 11.7%   18.90%    0.318 approve        25.24         4140</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;   (508,522]                  8.1%   29.82%    0.919 decline      -584.21       -66600</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt;   [-Inf,508]                 9.9%   35.51%    1.178 decline      -901.30      -124380</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt;   event and non-event distributions cross at score 551.5 (KS 0.327)</span></span>
 <span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>st<span class="sc">$</span>table[, .(band, <span class="at">event_rate =</span> <span class="fu">round</span>(event_rate, <span class="dv">4</span>), decision, <span class="at">cum_pct =</span> <span class="fu">round</span>(cum_pct, <span class="dv">3</span>), cum_profit)]</span>
 <span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt;           band event_rate decision cum_pct cum_profit</span></span>
 <span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt;         &lt;char&gt;      &lt;num&gt;   &lt;char&gt;   &lt;num&gt;      &lt;num&gt;</span></span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt;  1: (590, Inf]     0.0318  approve   0.112     141660</span></span>
-<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt;  2:  (577,590]     0.0323  approve   0.201     253260</span></span>
-<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt;  3:  (567,577]     0.0391  approve   0.292     363600</span></span>
-<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt;  4:  (558,567]     0.0738  approve   0.399     463140</span></span>
-<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt;  5:  (550,558]     0.1216  approve   0.504     522540</span></span>
-<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="co">#&gt;  6:  (542,550]     0.1126  approve   0.612     590760</span></span>
-<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a><span class="co">#&gt;  7:  (533,542]     0.1745  approve   0.719     606600</span></span>
-<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co">#&gt;  8:  (524,533]     0.2662  decline   0.818     550260</span></span>
-<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="co">#&gt;  9:  (510,524]     0.2734  decline   0.909     493200</span></span>
-<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a><span class="co">#&gt; 10: [-Inf,510]     0.3543  decline   1.000     379260</span></span></code></pre></div>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt;  1: (595, Inf]     0.0298  approve   0.120     153540</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt;  2:  (580,595]     0.0248  approve   0.206     267480</span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt;  3:  (571,580]     0.0565  approve   0.295     362340</span></span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt;  4:  (561,571]     0.0709  approve   0.386     449280</span></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt;  5:  (551,561]     0.1296  approve   0.501     507060</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="co">#&gt;  6:  (543,551]     0.1538  approve   0.613     541620</span></span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a><span class="co">#&gt;  7:  (533,543]     0.1587  approve   0.703     566100</span></span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co">#&gt;  8:  (522,533]     0.1890  approve   0.820     570240</span></span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="co">#&gt;  9:  (508,522]     0.2982  decline   0.901     503640</span></span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a><span class="co">#&gt; 10: [-Inf,508]     0.3551  decline   1.000     379260</span></span></code></pre></div>
 <p>The lowest approved band has an event rate of 17.4%, above the
 portfolio rate of 14.5%, yet a positive expected profit: declining it
 would look prudent and lose money. The cumulative profit peaks at that
@@ -609,10 +609,10 @@ safe side and declines the rest, a cut that needs no revenue or loss
 figures.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>st<span class="sc">$</span>crossing[<span class="fu">c</span>(<span class="st">&quot;cut&quot;</span>, <span class="st">&quot;ks&quot;</span>, <span class="st">&quot;single_crossing&quot;</span>)]</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#&gt; $cut</span></span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; [1] 542.0923</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; [1] 551.4655</span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; $ks</span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; [1] 0.3702647</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; [1] 0.3271973</span></span>
 <span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; $single_crossing</span></span>
 <span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
@@ -620,16 +620,16 @@ figures.</p>
 <span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>                                              <span class="at">log_odds =</span> <span class="fu">round</span>(log_odds, <span class="dv">3</span>), decision)]</span>
 <span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;           band event_rate log_odds decision</span></span>
 <span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;         &lt;char&gt;      &lt;num&gt;    &lt;num&gt;   &lt;char&gt;</span></span>
-<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt;  1: (590, Inf]     0.0318   -1.640  approve</span></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt;  2:  (577,590]     0.0323   -1.627  approve</span></span>
-<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt;  3:  (567,577]     0.0391   -1.428  approve</span></span>
-<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt;  4:  (558,567]     0.0738   -0.755  approve</span></span>
-<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt;  5:  (550,558]     0.1216   -0.203  approve</span></span>
-<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt;  6:  (542,550]     0.1126   -0.290  approve</span></span>
-<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt;  7:  (533,542]     0.1745    0.220  decline</span></span>
-<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt;  8:  (524,533]     0.2662    0.760  decline</span></span>
-<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt;  9:  (510,524]     0.2734    0.797  decline</span></span>
-<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="co">#&gt; 10: [-Inf,510]     0.3543    1.174  decline</span></span></code></pre></div>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt;  1: (595, Inf]     0.0298   -1.710  approve</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt;  2:  (580,595]     0.0248   -1.898  approve</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt;  3:  (571,580]     0.0565   -1.042  approve</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt;  4:  (561,571]     0.0709   -0.799  approve</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt;  5:  (551,561]     0.1296   -0.130  approve</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt;  6:  (543,551]     0.1538    0.070  decline</span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt;  7:  (533,543]     0.1587    0.107  decline</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt;  8:  (522,533]     0.1890    0.318  decline</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt;  9:  (508,522]     0.2982    0.919  decline</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="co">#&gt; 10: [-Inf,508]     0.3551    1.178  decline</span></span></code></pre></div>
 <p>The crossing falls one band above break-even and declines the 17.4%
 band: the prudent cut that loses money.</p>
 </div>
@@ -662,25 +662,25 @@ the lowest bands keep some outcomes.</p>
 <span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>rj <span class="ot">&lt;-</span> <span class="fu">scr_reject</span>(sc, <span class="at">population =</span> ttd, <span class="at">accepted =</span> booked)</span>
 <span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>rj</span>
 <span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; &lt;scr_reject&gt; target &quot;default&quot; | multipliers 2x, 4x, 8x</span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;   The full population has 2,323 rows, of which 1,400 (60.3%) have an observed outcome. The rest enter only the sensitivity band, under declared multipliers.</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;   The full population has 2,319 rows, of which 1,400 (60.4%) have an observed outcome. The rest enter only the sensitivity band, under declared multipliers.</span></span>
 <span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;   observed event rate: 14.50%</span></span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt;   implied rate if the population without outcome is 2x worse: 28.28%</span></span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt;   implied rate if the population without outcome is 4x worse: 41.84%</span></span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt;   implied rate if the population without outcome is 8x worse: 46.29%</span></span>
-<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt;   bands with weak coverage: (590, Inf] (few_events), (577,590] (few_events), (567,577] (few_events), (558,567] (few_events), (550,558] (few_events), (542,550] (few_events), (533,542] (few_events)</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt;   implied rate if the population without outcome is 2x worse: 28.20%</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt;   implied rate if the population without outcome is 4x worse: 40.95%</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt;   implied rate if the population without outcome is 8x worse: 46.85%</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt;   bands with weak coverage: (595, Inf] (few_events), (580,595] (few_events), (571,580] (few_events), (561,571] (few_events), (551,561] (few_events), (543,551] (few_events), (533,543] (few_events)</span></span>
 <span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>rj<span class="sc">$</span>coverage[, .(band, n_dev, n_unknown, <span class="at">coverage =</span> <span class="fu">round</span>(coverage, <span class="dv">2</span>), coverage_flag)]</span>
 <span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt;           band n_dev n_unknown coverage coverage_flag</span></span>
 <span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt;         &lt;char&gt; &lt;int&gt;     &lt;int&gt;    &lt;num&gt;        &lt;char&gt;</span></span>
-<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt;  1: (590, Inf]   157        12     0.93    few_events</span></span>
-<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt;  2:  (577,590]   124        13     0.91    few_events</span></span>
-<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co">#&gt;  3:  (567,577]   128        15     0.90    few_events</span></span>
-<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt;  4:  (558,567]   149        32     0.82    few_events</span></span>
-<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt;  5:  (550,558]   148        49     0.75    few_events</span></span>
-<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="co">#&gt;  6:  (542,550]   151        73     0.67    few_events</span></span>
-<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="co">#&gt;  7:  (533,542]   149       105     0.59    few_events</span></span>
-<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a><span class="co">#&gt;  8:  (524,533]   139       149     0.48            ok</span></span>
-<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a><span class="co">#&gt;  9:  (510,524]   128       213     0.38            ok</span></span>
-<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a><span class="co">#&gt; 10: [-Inf,510]   127       262     0.33            ok</span></span></code></pre></div>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt;  1: (595, Inf]   168        11     0.94    few_events</span></span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt;  2:  (580,595]   121        10     0.92    few_events</span></span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co">#&gt;  3:  (571,580]   124        16     0.89    few_events</span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt;  4:  (561,571]   127        24     0.84    few_events</span></span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt;  5:  (551,561]   162        43     0.79    few_events</span></span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="co">#&gt;  6:  (543,551]   156        66     0.70    few_events</span></span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="co">#&gt;  7:  (533,543]   126       114     0.52    few_events</span></span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a><span class="co">#&gt;  8:  (522,533]   164       149     0.52            ok</span></span>
+<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a><span class="co">#&gt;  9:  (508,522]   114       216     0.35            ok</span></span>
+<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a><span class="co">#&gt; 10: [-Inf,508]   138       270     0.34            ok</span></span></code></pre></div>
 <p>Coverage falls from the safest band to the riskiest, which is where
 the rejects sit. <code>few_events</code> marks bands with fewer than 30
 events, where the observed rate is itself fragile, and
@@ -701,11 +701,11 @@ frozen bins and the points. Nothing is refitted.</p>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>                                     <span class="at">vl_score_01_woe =</span> <span class="fu">round</span>(vl_score_01_woe, <span class="dv">3</span>), vl_score_01_points)]</span>
 <span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt;      prob  score score_points vl_score_01_woe vl_score_01_points</span></span>
 <span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;     &lt;num&gt;  &lt;num&gt;        &lt;num&gt;           &lt;num&gt;              &lt;num&gt;</span></span>
-<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; 1: 0.1089 546.53          546           0.704                -21</span></span>
-<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; 2: 0.0628 562.33          562          -0.658                 20</span></span>
-<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; 3: 0.0670 560.52          559           0.040                 -1</span></span>
-<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; 4: 0.3537 507.06          507           0.040                 -1</span></span>
-<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 5: 0.1504 536.76          536           0.040                 -1</span></span></code></pre></div>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; 1: 0.1059 547.90          549           0.796                -25</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; 2: 0.0629 563.50          563          -0.620                 19</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; 3: 0.0724 559.37          560           0.152                 -5</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; 4: 0.3729 503.64          503           0.152                 -5</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 5: 0.1983 527.71          528           0.152                 -5</span></span></code></pre></div>
 <p><code>score</code> is exact (<code>a + b * logit</code>);
 <code>score_points</code> is the sum of the whole points of each bin,
 which is what a points table on paper gives. <code>scr_reasons()</code>
@@ -713,13 +713,13 @@ returns the decline reasons: the variables whose points fall furthest
 below a reference, the mean points on the training population by default
 (<code>reference = &quot;max&quot;</code> uses the best bin).</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">scr_reasons</span>(sc, new, <span class="at">k =</span> <span class="dv">2</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt;       reason_1 shortfall_1    reason_2 shortfall_2</span></span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;         &lt;char&gt;       &lt;num&gt;      &lt;char&gt;       &lt;num&gt;</span></span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; 1: vl_score_01   25.197857 vl_score_02   17.828571</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 2: vl_score_04    9.052857     vl_late    5.716071</span></span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; 3:     vl_late   13.716071 vl_score_07    7.605357</span></span>
-<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; 4:   ds_region   13.807143     ds_band   11.932500</span></span>
-<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt; 5: vl_score_02   17.828571 vl_score_05    9.054286</span></span></code></pre></div>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt;        reason_1 shortfall_1     reason_2 shortfall_2</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;          &lt;char&gt;       &lt;num&gt;       &lt;char&gt;       &lt;num&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; 1:  vl_score_01    29.55679 vl_redundant   15.813571</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 2:  vl_score_04    10.57786      vl_late    5.595000</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; 3:      vl_late    14.59500  vl_score_01    9.556786</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; 4:    ds_region    14.61429      ds_band   13.170357</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt; 5: vl_redundant    23.81357  vl_score_05   10.310000</span></span></code></pre></div>
 </div>
 <div id="production-sql" class="section level2">
 <h2>7. Production SQL</h2>
@@ -738,16 +738,16 @@ script.</p>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; [1] 441</span></span>
 <span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">grep</span>(<span class="st">&quot;^-- (Scale|score =)&quot;</span>, sql, <span class="at">value =</span> <span class="cn">TRUE</span>), <span class="at">sep =</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; -- Scale: 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer</span></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; -- score = 491.19665800103655 + -26.318891476654574 * logit | base_points = 538</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; -- score = 489.3835595459343 + -27.432782169790816 * logit | base_points = 539</span></span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>i <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">which</span>(sql <span class="sc">==</span> <span class="st">&quot;SELECT&quot;</span>))</span>
 <span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="fu">cat</span>(sql[i<span class="sc">:</span>(i <span class="sc">+</span> <span class="dv">6</span>)], <span class="at">sep =</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; SELECT</span></span>
 <span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt;     id,</span></span>
 <span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt;     ref_date,</span></span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt;     538.30012744760336</span></span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt;       + -29.701043763446282 * vl_score_01_woe</span></span>
-<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt;       + -27.130718819754311 * vl_score_02_woe</span></span>
-<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt;       + -26.649286859941228 * vl_score_04_woe</span></span></code></pre></div>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt;     538.54595835599093</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt;       + -31.343937330918692 * vl_score_01_woe</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt;       + -28.096709920837064 * vl_redundant_woe</span></span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt;       + -28.734679060923476 * vl_score_04_woe</span></span></code></pre></div>
 <p>The claim that R and SQL agree is tested in the package; here it is
 also demonstrated. DuckDB runs in-process and executes the
 <code>duckdb</code> dialect on <code>scr_demo</code>.</p>
@@ -781,25 +781,25 @@ vintages, the last two the hold-out.</p>
 <span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>mo</span>
 <span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_monitor&gt; target &quot;default&quot; | 6 period(s) | plan: PSI 0.1/0.25, CSI 0.1/0.25, alpha 0.05, min events 100</span></span>
 <span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt;   period              n      score      PSI fixed      critical adj.    </span></span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt;   2026-01-01        700      549.8   0.0083 stable       0.0302 stable  </span></span>
-<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt;   2026-02-01        700      550.3   0.0071 stable       0.0302 stable  </span></span>
-<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt;   2026-03-01        700      550.4   0.0084 stable       0.0302 stable  </span></span>
-<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt;   2026-04-01        700      550.7   0.0125 stable       0.0302 stable  </span></span>
-<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt;   2026-05-01        700      550.2   0.0284 stable       0.0302 stable  </span></span>
-<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt;   2026-06-01        700      552.3   0.0129 stable       0.0302 stable  </span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt;   2026-01-01        700      551.1   0.0070 stable       0.0302 stable  </span></span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt;   2026-02-01        700      552.3   0.0106 stable       0.0302 stable  </span></span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt;   2026-03-01        700      551.7   0.0073 stable       0.0302 stable  </span></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt;   2026-04-01        700      552.6   0.0118 stable       0.0302 stable  </span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt;   2026-05-01        700      552.0   0.0269 stable       0.0302 stable  </span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt;   2026-06-01        700      553.3   0.0188 stable       0.0302 stable  </span></span>
 <span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co">#&gt;   largest points shifts (variable @ period):</span></span>
-<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt;     vl_late                      2026-06-01   CSI 0.4141  shift +1.89 pts</span></span>
-<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt;     vl_score_01                  2026-02-01   CSI 0.0039  shift -1.01 pts</span></span>
-<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt;     vl_score_04                  2026-02-01   CSI 0.0189  shift +0.80 pts</span></span>
-<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt;     vl_score_01                  2026-06-01   CSI 0.0209  shift -0.61 pts</span></span>
-<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt;     vl_hist_04                   2026-05-01   CSI 0.0183  shift +0.60 pts</span></span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt;     vl_late                      2026-06-01   CSI 0.4188  shift +1.93 pts</span></span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt;     vl_score_01                  2026-06-01   CSI 0.0125  shift -1.27 pts</span></span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt;     vl_score_04                  2026-02-01   CSI 0.0181  shift +0.89 pts</span></span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt;     vl_score_01                  2026-02-01   CSI 0.0055  shift -0.87 pts</span></span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt;     vl_score_01                  2026-04-01   CSI 0.0035  shift +0.83 pts</span></span>
 <span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="co">#&gt;   performance by vintage:</span></span>
-<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="co">#&gt;     2026-01-01   n 700     event  14.14%  AUC 0.8152 [0.7928, 0.8508]  KS 0.5069  (insufficient events)</span></span>
-<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a><span class="co">#&gt;     2026-02-01   n 700     event  14.57%  AUC 0.7997 [0.7587, 0.8363]  KS 0.4708</span></span>
-<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a><span class="co">#&gt;     2026-03-01   n 700     event  13.71%  AUC 0.7605 [0.7049, 0.7906]  KS 0.4487  (insufficient events)</span></span>
-<span id="cb14-21"><a href="#cb14-21" tabindex="-1"></a><span class="co">#&gt;     2026-04-01   n 700     event  14.57%  AUC 0.7644 [0.7097, 0.8061]  KS 0.4094</span></span>
-<span id="cb14-22"><a href="#cb14-22" tabindex="-1"></a><span class="co">#&gt;     2026-05-01   n 700     event  14.00%  AUC 0.7500 [0.7008, 0.7908]  KS 0.3904  (insufficient events)</span></span>
-<span id="cb14-23"><a href="#cb14-23" tabindex="-1"></a><span class="co">#&gt;     2026-06-01   n 700     event  15.00%  AUC 0.7318 [0.6903, 0.7583]  KS 0.3950</span></span></code></pre></div>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="co">#&gt;     2026-01-01   n 700     event  14.14%  AUC 0.8156 [0.7889, 0.8580]  KS 0.4926  (insufficient events)</span></span>
+<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a><span class="co">#&gt;     2026-02-01   n 700     event  14.57%  AUC 0.8037 [0.7680, 0.8413]  KS 0.4838</span></span>
+<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a><span class="co">#&gt;     2026-03-01   n 700     event  13.71%  AUC 0.7700 [0.7192, 0.8004]  KS 0.4348  (insufficient events)</span></span>
+<span id="cb14-21"><a href="#cb14-21" tabindex="-1"></a><span class="co">#&gt;     2026-04-01   n 700     event  14.57%  AUC 0.7850 [0.7368, 0.8244]  KS 0.4586</span></span>
+<span id="cb14-22"><a href="#cb14-22" tabindex="-1"></a><span class="co">#&gt;     2026-05-01   n 700     event  14.00%  AUC 0.7385 [0.6992, 0.7831]  KS 0.3688  (insufficient events)</span></span>
+<span id="cb14-23"><a href="#cb14-23" tabindex="-1"></a><span class="co">#&gt;     2026-06-01   n 700     event  15.00%  AUC 0.7262 [0.6851, 0.7514]  KS 0.3658</span></span></code></pre></div>
 <p>Every PSI carries two thresholds. <code>fixed</code> is the rule of
 thumb of 0.10 for a moderate shift and 0.25 for action (Siddiqi, 2017),
 which has no statistical derivation and ignores how many rows produced
@@ -817,12 +817,12 @@ five periods and then shifts far above both thresholds:</p>
 <span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>                                <span class="at">points_shift =</span> <span class="fu">round</span>(points_shift, <span class="dv">2</span>))]</span>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="co">#&gt;        period    csi flag_fixed flag_adjusted points_shift</span></span>
 <span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt;        &lt;char&gt;  &lt;num&gt;     &lt;char&gt;        &lt;char&gt;        &lt;num&gt;</span></span>
-<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt; 1: 2026-01-01 0.0089     stable        stable         0.48</span></span>
-<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="co">#&gt; 2: 2026-02-01 0.0118     stable        stable        -0.19</span></span>
-<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">#&gt; 3: 2026-03-01 0.0035     stable        stable        -0.01</span></span>
-<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt; 4: 2026-04-01 0.0034     stable        stable        -0.28</span></span>
-<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt; 5: 2026-05-01 0.0136     stable        stable        -0.34</span></span>
-<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; 6: 2026-06-01 0.4141      shift         shift         1.89</span></span></code></pre></div>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt; 1: 2026-01-01 0.0068     stable        stable         0.51</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="co">#&gt; 2: 2026-02-01 0.0148     stable        stable        -0.19</span></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">#&gt; 3: 2026-03-01 0.0029     stable        stable        -0.02</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt; 4: 2026-04-01 0.0037     stable        stable        -0.30</span></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt; 5: 2026-05-01 0.0081     stable        stable        -0.38</span></span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; 6: 2026-06-01 0.4188      shift         shift         1.93</span></span></code></pre></div>
 <p>A vintage with fewer events than the plan’s minimum (100) is marked
 <code>insufficient events</code>: its AUC is shown but no verdict is
 drawn from it. The first four vintages were used for training, so their
@@ -854,7 +854,7 @@ the workbook. Edit the plan and the flags follow it:</p>
 <span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a><span class="co">#&gt; 3                                                                         0.05</span></span>
 <span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a><span class="co">#&gt; 4                                                                         0.10</span></span>
 <span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a><span class="co">#&gt; 5                                                                         0.25</span></span>
-<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a><span class="co">#&gt; 6 509.91 | 523.5 | 533.38 | 542.1 | 550.36 | 557.76 | 566.55 | 576.51 | 590.28</span></span>
+<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a><span class="co">#&gt; 6 507.62 | 522.34 | 533.46 | 542.55 | 551.47 | 560.7 | 570.78 | 580.3 | 594.96</span></span>
 <span id="cb16-18"><a href="#cb16-18" tabindex="-1"></a><span class="co">#&gt; 7                                                                          100</span></span>
 <span id="cb16-19"><a href="#cb16-19" tabindex="-1"></a>plan<span class="sc">$</span>value[plan<span class="sc">$</span>item <span class="sc">==</span> <span class="st">&quot;min_events_per_period&quot;</span>] <span class="ot">&lt;-</span> <span class="st">&quot;90&quot;</span></span>
 <span id="cb16-20"><a href="#cb16-20" tabindex="-1"></a>mo2 <span class="ot">&lt;-</span> <span class="fu">scr_monitor</span>(sc, scr_demo, <span class="at">date_col =</span> <span class="st">&quot;ref_date&quot;</span>, <span class="at">target =</span> <span class="st">&quot;default&quot;</span>, <span class="at">n_boot =</span> <span class="dv">20</span>, <span class="at">plan =</span> plan)</span>
@@ -935,11 +935,11 @@ as text, which the split reads as a date.</p>
 <span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbWriteTable</span>(con, <span class="st">&quot;dtm&quot;</span>, d)</span>
 <span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a><span class="fu">nrow</span>(<span class="fu">scr_fetch</span>(con, <span class="st">&quot;dtm&quot;</span>, <span class="at">sample_frac =</span> <span class="fl">0.5</span>, <span class="at">seed =</span> <span class="dv">42</span>))</span>
 <span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a><span class="co">#&gt; SQL: select * from dtm where ((abs(random()) % 1000000) / 1000000.0) &lt;= 0.5</span></span>
-<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a><span class="co">#&gt; [1] 2041</span></span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a><span class="co">#&gt; [1] 2136</span></span>
 <span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a><span class="fu">nrow</span>(<span class="fu">scr_fetch</span>(con, <span class="st">&quot;dtm&quot;</span>, <span class="at">max_rows =</span> <span class="dv">1000</span>))</span>
 <span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a><span class="co">#&gt;   cap of 1,000 rows: fraction reduced from 1.0000 to 0.2381 (table has 4,200)</span></span>
 <span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a><span class="co">#&gt; SQL: select * from dtm where ((abs(random()) % 1000000) / 1000000.0) &lt;= 0.23809523809523808</span></span>
-<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a><span class="co">#&gt; [1] 950</span></span></code></pre></div>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a><span class="co">#&gt; [1] 975</span></span></code></pre></div>
 <p><code>scr_fetch()</code> samples <strong>on the server</strong>: the
 fraction becomes a <code>WHERE</code> clause on a random expression
 chosen by the connection class, and <code>max_rows</code> lowers the
@@ -956,8 +956,8 @@ table name is recorded for the SQL.</p>
 <span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a><span class="co">#&gt; &lt;scr_runset&gt; 2 target(s): 2 succeeded, 0 failed</span></span>
 <span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a><span class="co">#&gt;   target           rows approved      AUC       KS</span></span>
-<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="co">#&gt;   default         4,200       12   0.7375   0.3695</span></span>
-<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt;   churn           4,200        9   0.7262   0.3288</span></span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="co">#&gt;   default         4,200       12   0.7294   0.3540</span></span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt;   churn           4,200        9   0.7296   0.3460</span></span>
 <span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="fu">c</span>(<span class="at">split =</span> rs<span class="sc">$</span>default<span class="sc">$</span>split<span class="sc">$</span>method, <span class="at">cutoff =</span> rs<span class="sc">$</span>default<span class="sc">$</span>split<span class="sc">$</span>cutoff,</span>
 <span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a>  <span class="at">table =</span> rs<span class="sc">$</span>default<span class="sc">$</span>config<span class="sc">$</span>sql_table)</span>
 <span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a><span class="co">#&gt;         split        cutoff         table </span></span>
