@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # Operating point: the curve against a manual cumulative computation on both
 # sides, every constraint, the optimum and its shadow price on constructed
 # cases, the daily capacity and the agreement with scr_strategy().

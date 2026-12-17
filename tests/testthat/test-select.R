@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 test_that("scr_select returns a coherent object", {
   res <- res_demo()
   expect_s3_class(res, "scr_result")

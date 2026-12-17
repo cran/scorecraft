@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # Time to detection: constructed episodes with known answers, every
 # threshold against a naive loop over the episodes, the loss accounting and
 # the alert shares.

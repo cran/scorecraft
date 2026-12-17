@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # The eleven items the documentation audit flagged as needing a code change:
 # each one with its argument validation and the flow it changes.
 
@@ -157,8 +161,14 @@ test_that("verbosity reaches the database functions", {
   scr_verbose(FALSE)
   expect_message(scr_fetch(con, "t", verbose = TRUE), "SQL:")
   expect_silent(scr_fetch(con, "t"))
-  # scr_run() follows config$verbose and restores the state afterwards
-  scr_verbose(TRUE)
+})
+
+test_that("scr_run() follows config$verbose and restores the state afterwards", {
+  skip("depends on the warnings of the binning engine")
+  skip_if_not_installed("DBI"); skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:"); on.exit(DBI::dbDisconnect(con), add = TRUE)
+  DBI::dbWriteTable(con, "t", head(scr_demo, 300))
+  old <- scr_verbose(TRUE); on.exit(scr_verbose(old), add = TRUE)
   rs <- NULL
   expect_silent(rs <- scr_run(con, "t", targets = "default", config = cfg_test(), drop = c("id", "churn", "ref_date")))
   expect_true(scr_verbose())

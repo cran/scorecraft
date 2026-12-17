@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # Tiers: the dynamic program against brute force, the fallback, anchors,
 # rounding, stability and the production paths.
 

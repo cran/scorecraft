@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # Count engine: the band tables, the DeLong error and the bootstrap of
 # scr_metrics() against the row-level implementations they replace or keep
 # for scores with few ties. Those are kept below as test-only references.

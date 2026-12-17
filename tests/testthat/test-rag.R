@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # Red / amber / green lights: every rule on hand-made inputs, the roll-up,
 # the "grey" rule, and the scorecard, data.frame and study paths.
 

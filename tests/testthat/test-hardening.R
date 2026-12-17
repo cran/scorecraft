@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # The three points that were only partially covered: PSOCK backend (Windows
 # semantics) on every platform, the CSI timeline without scr_monitor(), and
 # the monitoring plan as a contract that scr_monitor() actually reads.

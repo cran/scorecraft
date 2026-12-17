@@ -44,7 +44,14 @@ test_that("gains use bands frozen on train and run from the risky to the safe si
   tr <- g[sample == "train"]
   expect_true(all(diff(tr$cum_pct) > 0))
   expect_gt(tr$event_rate[1], tr$event_rate[nrow(tr)])
-  expect_equal(max(tr$ks), scr_score_metrics(sc)[sample == "train", ks], tolerance = 0.05)
+  # band edges are a subset of the row-level cuts, so the band KS cannot exceed the
+  # row-level KS; a cut inside a band exceeds its left edge by at most the event
+  # share of the band and its right edge by at most the non-event share
+  ks_row <- scr_score_metrics(sc)[sample == "train", ks]
+  ev <- diff(c(0, tr$cum_event_pct)); ne <- diff(c(0, tr$cum_nonevent_pct))
+  left <- c(0, tr$ks[-nrow(tr)])
+  expect_lte(max(tr$ks), ks_row + 1e-12)
+  expect_lte(ks_row, max(pmin(left + ev, tr$ks + ne)) + 1e-12)
   expect_equal(nrow(scr_score_gains(sc, "holdout")), sc$config$score_groups)
 })
 

@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # Uplift: the band numbers against manual filters, the Newcombe interval
 # against its formula and a published value, the Qini and AUUC against a
 # row-level computation, the bootstrap and the randomization check.

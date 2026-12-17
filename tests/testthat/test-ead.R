@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # EAD/CCF module: the realized-CCF reference data set, the pools, the downturn
 # and floor stack, application in R and SQL, validation and the workbook.
 

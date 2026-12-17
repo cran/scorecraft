@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 test_that("scr_export writes the selection deliverables and the four scorecard workbooks", {
   skip_if_not_installed("openxlsx")
   out <- file.path(tempdir(), "scr-export-test")

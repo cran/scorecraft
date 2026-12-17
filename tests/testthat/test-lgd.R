@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # LGD module: workout engine, two-stage model, pools, downturn, floors, ELBE,
 # production (R and SQL), validation and export.
 

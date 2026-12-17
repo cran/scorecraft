@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 test_that("parallel binning by column is identical to serial", {
   sp <- scr_split(scr_demo, "default", date_col = "ref_date", drop = c("id", "churn"))
   tr <- scr_triage(sp, cfg_test())

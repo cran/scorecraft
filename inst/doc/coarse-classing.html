@@ -380,10 +380,15 @@ itself is described in
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>                  <span class="at">use_lightgbm =</span> <span class="cn">FALSE</span>, <span class="at">xgb_rounds =</span> <span class="dv">60</span>, <span class="at">n_boot =</span> <span class="dv">20</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">scr_select</span>(scr_demo, <span class="st">&quot;default&quot;</span>, <span class="at">config =</span> cfg,</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>                  <span class="at">drop =</span> <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;churn&quot;</span>), <span class="at">date_col =</span> <span class="st">&quot;ref_date&quot;</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="fu">scr_selected</span>(res)</span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;vl_score_01&quot;  &quot;vl_redundant&quot; &quot;vl_score_04&quot;  &quot;ds_band&quot;      &quot;vl_late&quot;     </span></span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt;  [6] &quot;ds_region&quot;    &quot;vl_score_06&quot;  &quot;vl_score_05&quot;  &quot;vl_score_07&quot;  &quot;ds_channel&quot;  </span></span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; [11] &quot;vl_hist_04&quot;   &quot;vl_score_10&quot;</span></span></code></pre></div>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; Warning: 7 feature(s) do not meet the binning constraints (see summary columns</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met;</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff):</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp,</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="fu">scr_selected</span>(res)</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;vl_score_01&quot;  &quot;vl_redundant&quot; &quot;vl_score_04&quot;  &quot;ds_band&quot;      &quot;vl_late&quot;     </span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="co">#&gt;  [6] &quot;ds_region&quot;    &quot;vl_score_06&quot;  &quot;vl_score_05&quot;  &quot;vl_score_07&quot;  &quot;ds_channel&quot;  </span></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co">#&gt; [11] &quot;vl_hist_04&quot;   &quot;vl_score_10&quot;</span></span></code></pre></div>
 </div>
 <div id="opening-the-lab" class="section level2">
 <h2>Opening the lab</h2>
@@ -394,7 +399,7 @@ screening can be rebinned and forced in later with a reason.
 the system user.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>lab <span class="ot">&lt;-</span> <span class="fu">scr_coarse_classing</span>(res, <span class="at">author =</span> <span class="st">&quot;analyst&quot;</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>lab</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing&gt; target &quot;default&quot; | opened 2026-12-05 21:08 by analyst | 37 variables | 0 proposals: 0 accepted, 0 discarded</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing&gt; target &quot;default&quot; | opened 2026-12-17 19:35 by analyst | 37 variables | 0 proposals: 0 accepted, 0 discarded</span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;   final choice: 12 variables | consensus 12 | force: (none) | drop: (none)</span></span></code></pre></div>
 <p>Without a variable, <code>scr_classing_view()</code> prints one line
 per variable: its current source (optimal or manual), the number of
@@ -405,58 +410,58 @@ variable is currently in the final shortlist (<code>yes</code>, or
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>ov <span class="ot">&lt;-</span> <span class="fu">scr_classing_view</span>(lab)</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing&gt; target &quot;default&quot; | 37 variables</span></span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt;   variable                     source    bins  IV train   IV hold     PSI verdict     shortlist</span></span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  optimal      7    0.3965    0.2862  0.0030 ACCEPTABLE  yes</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   vl_score_02                  optimal      7    0.1748    0.1111  0.0079 ACCEPTABLE  -</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;   vl_score_03                  optimal      3    0.0576    0.0517  0.0003 REVIEW      -</span></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;   vl_score_04                  optimal      7    0.1276    0.1352  0.0031 ACCEPTABLE  yes</span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;   vl_score_05                  optimal      5    0.0363    0.0289  0.0024 ACCEPTABLE  yes</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;   vl_score_06                  optimal      7    0.0483    0.0754  0.0028 ACCEPTABLE  yes</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;   vl_score_07                  optimal      6    0.0505    0.0705  0.0071 ACCEPTABLE  yes</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;   vl_score_08                  optimal      3    0.0149    0.0055  0.0026 REVIEW      -</span></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;   vl_score_09                  optimal      3    0.0072    0.0001  0.0012 REVIEW      -</span></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;   vl_score_10                  optimal      3    0.0282    0.0432  0.0024 ACCEPTABLE  yes</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;   vl_score_11                  optimal      6    0.0781    0.0177  0.0064 REVIEW      -</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;   vl_score_12                  optimal      6    0.0717    0.0321  0.0061 REVIEW      -</span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;   vl_hist_01                   optimal      3    0.0029    0.0158  0.0012 REVIEW      -</span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt;   vl_hist_01__sp               optimal      2    0.0315    0.0069  0.0017 REVIEW      -</span></span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt;   vl_hist_02                   optimal      5    0.0075    0.0730  0.0033 REVIEW      -</span></span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;   vl_hist_02__sp               optimal      2    0.0296    0.0464  0.0000 ACCEPTABLE  -</span></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;   vl_hist_03                   optimal      3    0.0205    0.0092  0.0013 REVIEW      -</span></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;   vl_hist_03__sp               optimal      2    0.0357    0.0764  0.0006 ACCEPTABLE  -</span></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt;   vl_hist_04                   optimal      3    0.0332    0.0809  0.0047 ACCEPTABLE  yes</span></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt;   vl_hist_04__sp               optimal      2    0.0642    0.1053  0.0058 ACCEPTABLE  -</span></span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt;   vl_partial_01                optimal      5    0.0045    0.0144  0.0051 REVIEW      -</span></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt;   vl_partial_01__sp            optimal      2    0.0020    0.0036  0.0002 REVIEW      -</span></span>
-<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt;   vl_partial_02                optimal      4    0.0036    0.0111  0.0013 REVIEW      -</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  optimal      7    0.3850    0.2862  0.0030 ACCEPTABLE  yes</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   vl_score_02                  optimal      7    0.1722    0.1111  0.0079 ACCEPTABLE  -</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;   vl_score_03                  optimal      3    0.0593    0.0517  0.0003 REVIEW      -</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;   vl_score_04                  optimal      7    0.1253    0.1352  0.0031 ACCEPTABLE  yes</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;   vl_score_05                  optimal      5    0.0376    0.0289  0.0024 ACCEPTABLE  yes</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;   vl_score_06                  optimal      7    0.0487    0.0754  0.0028 ACCEPTABLE  yes</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;   vl_score_07                  optimal      6    0.0486    0.0705  0.0071 ACCEPTABLE  yes</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;   vl_score_08                  optimal      3    0.0159    0.0055  0.0026 REVIEW      -</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;   vl_score_09                  optimal      3    0.0080    0.0001  0.0012 REVIEW      -</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;   vl_score_10                  optimal      3    0.0294    0.0432  0.0024 ACCEPTABLE  yes</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;   vl_score_11                  optimal      6    0.0744    0.0177  0.0064 REVIEW      -</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;   vl_score_12                  optimal      6    0.0708    0.0321  0.0061 REVIEW      -</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;   vl_hist_01                   optimal      3    0.0027    0.0158  0.0012 REVIEW      -</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt;   vl_hist_01__sp               optimal      2    0.0325    0.0069  0.0017 REVIEW      -</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt;   vl_hist_02                   optimal      5    0.0078    0.0730  0.0033 REVIEW      -</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;   vl_hist_02__sp               optimal      2    0.0300    0.0464  0.0000 ACCEPTABLE  -</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;   vl_hist_03                   optimal      3    0.0196    0.0092  0.0013 REVIEW      -</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;   vl_hist_03__sp               optimal      2    0.0359    0.0764  0.0006 ACCEPTABLE  -</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt;   vl_hist_04                   optimal      3    0.0311    0.0809  0.0047 ACCEPTABLE  yes</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt;   vl_hist_04__sp               optimal      2    0.0640    0.1053  0.0058 ACCEPTABLE  -</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt;   vl_partial_01                optimal      5    0.0038    0.0144  0.0051 REVIEW      -</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt;   vl_partial_01__sp            optimal      2    0.0022    0.0036  0.0002 REVIEW      -</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt;   vl_partial_02                optimal      4    0.0032    0.0111  0.0013 REVIEW      -</span></span>
 <span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt;   vl_partial_02__sp            optimal      2    0.0031    0.0062  0.0002 REVIEW      -</span></span>
-<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt;   vl_late                      optimal      7    0.0711    0.0641  0.1027 ACCEPTABLE  yes</span></span>
-<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt;   vl_noise_01                  optimal      3    0.0031    0.0079  0.0015 REVIEW      -</span></span>
-<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt;   vl_noise_02                  optimal      6    0.0084    0.0231  0.0062 REVIEW      -</span></span>
-<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt;   vl_noise_03                  optimal      5    0.0188    0.0173  0.0039 REVIEW      -</span></span>
-<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt;   vl_noise_04                  optimal      3    0.0053    0.0192  0.0004 REVIEW      -</span></span>
-<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt;   vl_noise_05                  optimal      3    0.0018    0.0020  0.0050 REVIEW      -</span></span>
-<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a><span class="co">#&gt;   vl_noise_06                  optimal      6    0.0024    0.0501  0.0032 REVIEW      -</span></span>
-<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 optimal      7    0.1802    0.1146  0.0066 ACCEPTABLE  yes</span></span>
-<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a><span class="co">#&gt;   ds_region                    optimal      5    0.0846    0.0971  0.0064 ACCEPTABLE  yes</span></span>
-<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a><span class="co">#&gt;   ds_band                      optimal      4    0.0805    0.0780  0.0013 ACCEPTABLE  yes</span></span>
-<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a><span class="co">#&gt;   ds_channel                   optimal      3    0.0279    0.0438  0.0003 ACCEPTABLE  yes</span></span>
-<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a><span class="co">#&gt;   ds_optin                     optimal      3    0.0065    0.0032  0.0019 REVIEW      -</span></span>
-<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a><span class="co">#&gt;   vl_hist_05__sp               optimal      2    0.0191    0.0428  0.0006 REVIEW      -</span></span></code></pre></div>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt;   vl_late                      optimal      7    0.0697    0.0641  0.1027 ACCEPTABLE  yes</span></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt;   vl_noise_01                  optimal      3    0.0034    0.0079  0.0015 REVIEW      -</span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt;   vl_noise_02                  optimal      6    0.0074    0.0231  0.0062 REVIEW      -</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt;   vl_noise_03                  optimal      5    0.0184    0.0173  0.0039 REVIEW      -</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt;   vl_noise_04                  optimal      3    0.0058    0.0192  0.0004 REVIEW      -</span></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt;   vl_noise_05                  optimal      3    0.0016    0.0020  0.0050 REVIEW      -</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a><span class="co">#&gt;   vl_noise_06                  optimal      6    0.0025    0.0501  0.0032 REVIEW      -</span></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 optimal      7    0.1789    0.1146  0.0066 ACCEPTABLE  yes</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a><span class="co">#&gt;   ds_region                    optimal      5    0.0850    0.0971  0.0064 ACCEPTABLE  yes</span></span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a><span class="co">#&gt;   ds_band                      optimal      4    0.0798    0.0780  0.0013 ACCEPTABLE  yes</span></span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a><span class="co">#&gt;   ds_channel                   optimal      3    0.0273    0.0438  0.0003 ACCEPTABLE  yes</span></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a><span class="co">#&gt;   ds_optin                     optimal      3    0.0068    0.0032  0.0019 REVIEW      -</span></span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a><span class="co">#&gt;   vl_hist_05__sp               optimal      2    0.0183    0.0428  0.0006 REVIEW      -</span></span></code></pre></div>
 <p>With a variable, the view is the bin table with train and hold-out
 side by side, plus a text bar chart of the event rate.
 <code>vl_score_01</code> is a numeric with seven optimal bins;
 <code>ds_region</code> is a categorical with one bin per state.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">scr_classing_view</span>(lab, <span class="st">&quot;vl_score_01&quot;</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing&gt; vl_score_01 (numerical) | current: optimal (jedi) | 7 bins | train IV 0.3965, hold-out IV 0.2862 (ratio 0.74)</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing&gt; vl_score_01 (numerical) | current: optimal (jedi) | 7 bins | train IV 0.3850, hold-out IV 0.2862 (ratio 0.74)</span></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt;   monotone: yes | min bin 5.2% | PSI 0.0030 (stable) | KS 0.267 | degenerate bins: 0 | verdict: ACCEPTABLE</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;    id  bin                                  n      %  events   rate      WOE      IV |  n.hold      %    rate WOE.hold</span></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt;     1  (-Inf;33.360000]                   145   5.2%       3   2.1%   -2.063   0.106 |      69   4.9%    4.3%   -1.317</span></span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;     2  (33.360000;48.060000]              829  29.6%      68   8.2%   -0.620   0.091 |     405  28.9%    8.1%   -0.648</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;     3  (48.060000;53.880000]              523  18.7%      51   9.8%   -0.430   0.030 |     259  18.5%   13.5%   -0.082</span></span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;     4  (53.880000;57.400000]              327  11.7%      53  16.2%    0.152   0.003 |     153  10.9%   13.7%   -0.064</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;     5  (57.400000;59.750000]              205   7.3%      38  18.5%    0.314   0.008 |      96   6.9%   11.5%   -0.270</span></span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;     6  (59.750000;63.940000]              288  10.3%      56  19.4%    0.373   0.016 |     156  11.1%   21.8%    0.497</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;     7  (63.940000;+Inf]                   483  17.2%     130  26.9%    0.796   0.142 |     262  18.7%   25.2%    0.686</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt;     1  (-Inf;33.36]                       145   5.2%       3   2.1%   -1.919   0.097 |      69   4.9%    4.3%   -1.317</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;     2  (33.36;48.06]                      829  29.6%      68   8.2%   -0.621   0.091 |     405  28.9%    8.1%   -0.648</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;     3  (48.06;53.88]                      523  18.7%      51   9.8%   -0.429   0.029 |     259  18.5%   13.5%   -0.082</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;     4  (53.88;57.4]                       327  11.7%      53  16.2%    0.152   0.003 |     153  10.9%   13.7%   -0.064</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;     5  (57.4;59.75]                       205   7.3%      38  18.5%    0.317   0.008 |      96   6.9%   11.5%   -0.270</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;     6  (59.75;63.94]                      288  10.3%      56  19.4%    0.373   0.016 |     156  11.1%   21.8%    0.497</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;     7  (63.94;+Inf]                       483  17.2%     130  26.9%    0.791   0.140 |     262  18.7%   25.2%    0.686</span></span>
 <span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;   event rate by bin (train | hold-out)</span></span>
 <span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt;     1  #                    2.1% | </span><span class="al">###</span><span class="co">                  4.3%</span></span>
 <span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;     2  #####                8.2% | #####                8.1%</span></span>
@@ -466,14 +471,14 @@ side by side, plus a text bar chart of the event rate.
 <span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt;     6  #############       19.4% | ###############     21.8%</span></span>
 <span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt;     7  ##################  26.9% | #################   25.2%</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">scr_classing_view</span>(lab, <span class="st">&quot;ds_region&quot;</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing&gt; ds_region (categorical) | current: optimal (jedi) | 5 bins | train IV 0.0846, hold-out IV 0.0971 (ratio 1.14)</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing&gt; ds_region (categorical) | current: optimal (jedi) | 5 bins | train IV 0.0850, hold-out IV 0.0971 (ratio 1.14)</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;   monotone: yes | min bin 7.9% | PSI 0.0064 (stable) | KS 0.114 | degenerate bins: 0 | verdict: ACCEPTABLE</span></span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt;    id  bin                                  n      %  events   rate      WOE      IV |  n.hold      %    rate WOE.hold</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;     1  CENTRE                             539  19.2%      57  10.6%   -0.341   0.020 |     301  21.5%   13.0%   -0.130</span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;     2  EAST                             1,139  40.7%     144  12.6%   -0.139   0.008 |     551  39.4%   13.8%   -0.058</span></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt;     3  WEST                               582  20.8%      82  14.1%   -0.014   0.000 |     269  19.2%   10.0%   -0.419</span></span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;     4  NORTH                              318  11.4%      66  20.8%    0.453   0.027 |     178  12.7%   23.6%    0.599</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt;     5  SOUTH                              222   7.9%      50  22.5%    0.557   0.030 |     101   7.2%   18.8%    0.312</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;     1  CENTRE                             539  19.2%      57  10.6%   -0.338   0.019 |     301  21.5%   13.0%   -0.130</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;     2  EAST                             1,139  40.7%     144  12.6%   -0.140   0.008 |     551  39.4%   13.8%   -0.058</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt;     3  WEST                               582  20.8%      82  14.1%   -0.013   0.000 |     269  19.2%   10.0%   -0.419</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;     4  NORTH                              318  11.4%      66  20.8%    0.455   0.028 |     178  12.7%   23.6%    0.599</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt;     5  SOUTH                              222   7.9%      50  22.5%    0.561   0.030 |     101   7.2%   18.8%    0.312</span></span>
 <span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt;   event rate by bin (train | hold-out)</span></span>
 <span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt;     1  ########            10.6% | ##########          13.0%</span></span>
 <span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt;     2  ##########          12.6% | ###########         13.8%</span></span>
@@ -498,10 +503,10 @@ is a value: nothing changes in the lab until it is accepted.</p>
 below 40, 40 to 55, 55 to 70 and above 70.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>p_breaks <span class="ot">&lt;-</span> <span class="fu">scr_classing_propose</span>(lab, <span class="st">&quot;vl_score_01&quot;</span>, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">55</span>, <span class="dv">70</span>))</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>p_breaks</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing_proposal&gt; P001 vl_score_01 | breaks = c(40, 55, 70) | 2026-12-05 21:08</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing_proposal&gt; P001 vl_score_01 | breaks = c(40, 55, 70) | 2026-12-17 19:35</span></span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;                         optimal     manual      delta</span></span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt;   n_bins                      7          4         -3</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;   iv_train               0.3965     0.2993    -0.0972</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;   iv_train               0.3850     0.2993    -0.0857</span></span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt;   iv_holdout             0.2862     0.2740    -0.0122</span></span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt;   iv_ratio               0.7435     0.9236     0.1801</span></span>
 <span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;   ks                     0.2669     0.2472    -0.0197</span></span>
@@ -533,10 +538,10 @@ points, which is what the header shows.</p>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>p_split <span class="ot">&lt;-</span> <span class="fu">scr_classing_propose</span>(lab, <span class="st">&quot;vl_score_01&quot;</span>,</span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>                                <span class="at">split =</span> <span class="fu">c</span>(<span class="dv">1</span>, res<span class="sc">$</span>fit<span class="sc">$</span>results<span class="sc">$</span>vl_score_01<span class="sc">$</span>cutpoints[<span class="dv">1</span>] <span class="sc">-</span> <span class="dv">5</span>))</span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>p_split</span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing_proposal&gt; P003 vl_score_01 | split = c(1, 28.36) | 2026-12-05 21:08</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing_proposal&gt; P003 vl_score_01 | split = c(1, 28.36) | 2026-12-17 19:35</span></span>
 <span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;                         optimal     manual      delta</span></span>
 <span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;   n_bins                      7          8          1</span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;   iv_train               0.3965     0.4063     0.0098</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;   iv_train               0.3850     0.4063     0.0213</span></span>
 <span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;   iv_holdout             0.2862     0.2880     0.0018</span></span>
 <span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;   iv_ratio               0.7435     0.7514     0.0079</span></span>
 <span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;   ks                     0.2669     0.2669     0.0000</span></span>
@@ -580,10 +585,10 @@ it.</p>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>                                 <span class="at">groups =</span> <span class="fu">list</span>(<span class="at">edge =</span> <span class="fu">c</span>(<span class="st">&quot;NORTH&quot;</span>, <span class="st">&quot;SOUTH&quot;</span>),</span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>                                               <span class="at">core =</span> <span class="fu">c</span>(<span class="st">&quot;EAST&quot;</span>, <span class="st">&quot;WEST&quot;</span>, <span class="st">&quot;CENTRE&quot;</span>)))</span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>p_groups</span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing_proposal&gt; P004 ds_region | groups = list(edge = c(&quot;NORTH&quot;, &quot;SOUTH&quot;), core = c(&quot;EAST&quot;, &quot;WEST&quot;, &quot;CENTRE&quot;)) | 2026-12-05 21:08</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing_proposal&gt; P004 ds_region | groups = list(edge = c(&quot;NORTH&quot;, &quot;SOUTH&quot;), core = c(&quot;EAST&quot;, &quot;WEST&quot;, &quot;CENTRE&quot;)) | 2026-12-17 19:35</span></span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;                         optimal     manual      delta</span></span>
 <span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;   n_bins                      5          2         -3</span></span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;   iv_train               0.0846     0.0739    -0.0107</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;   iv_train               0.0850     0.0739    -0.0110</span></span>
 <span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt;   iv_holdout             0.0971     0.0786    -0.0186</span></span>
 <span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt;   iv_ratio               1.1432     1.0568    -0.0864</span></span>
 <span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;   ks                     0.1141     0.1141     0.0000</span></span>
@@ -696,10 +701,10 @@ that the session carries on without the empty bin.</p>
 <span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt;    &lt;int&gt;   &lt;char&gt;      &lt;char&gt;  &lt;char&gt;</span></span>
 <span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt; 1:     4 override        P007 BLOCKED</span></span>
 <span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="co">#&gt; 2:     5   accept        P007 BLOCKED</span></span>
-<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="co">#&gt;                                                                            warnings</span></span>
-<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt;                                                                              &lt;char&gt;</span></span>
-<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="co">#&gt; 1:                                                                        EMPTY_BIN</span></span>
-<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; 2: NOT_MONOTONIC;SMALL_BIN;IV_DROPS_ON_HOLDOUT;IV_LOW_ON_HOLDOUT;IV_LOSS_VS_OPTIMAL</span></span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="co">#&gt;                                                                                         warnings</span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt;                                                                                           &lt;char&gt;</span></span>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="co">#&gt; 1:                                                                                     EMPTY_BIN</span></span>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; 2: IV_UNDEFINED;NOT_MONOTONIC;SMALL_BIN;IV_DROPS_ON_HOLDOUT;IV_LOW_ON_HOLDOUT;IV_LOSS_VS_OPTIMAL</span></span>
 <span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a><span class="co">#&gt;                              reason</span></span>
 <span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a><span class="co">#&gt;                              &lt;char&gt;</span></span>
 <span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a><span class="co">#&gt; 1: deliberate policy floor at -5000</span></span>
@@ -736,10 +741,10 @@ card.</p>
 bins and IV before and after, the verdicts, the reasons, the discards
 and the final choice.</p>
 <div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>lab</span>
-<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing&gt; target &quot;default&quot; | opened 2026-12-05 21:08 by analyst | 37 variables | 7 proposals: 2 accepted, 1 discarded</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing&gt; target &quot;default&quot; | opened 2026-12-17 19:35 by analyst | 37 variables | 7 proposals: 2 accepted, 1 discarded</span></span>
 <span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a><span class="co">#&gt;   variable                   action      bins          IV train       IV hold-out verdict     reason</span></span>
-<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                accepted  7-&gt;4     0.3965-&gt;0.2993     0.2862-&gt;0.2740   ACCEPTABLE  policy bands 40/55/70 used by underwriti</span></span>
-<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a><span class="co">#&gt;   ds_region                  accepted  5-&gt;2     0.0846-&gt;0.0739     0.0971-&gt;0.0786   REVIEW      edge/core is what pricing uses</span></span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                accepted  7-&gt;4     0.3850-&gt;0.2993     0.2862-&gt;0.2740   ACCEPTABLE  policy bands 40/55/70 used by underwriti</span></span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a><span class="co">#&gt;   ds_region                  accepted  5-&gt;2     0.0850-&gt;0.0739     0.0971-&gt;0.0786   REVIEW      edge/core is what pricing uses</span></span>
 <span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a><span class="co">#&gt;   ds_optin                   discard  P006: folding MISSING into YES erases the sign</span></span>
 <span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a><span class="co">#&gt;   final choice: 12 variables | consensus 12 | force: vl_score_03 | drop: vl_score_10</span></span></code></pre></div>
 <p><code>scr_decisions()</code> returns the ledger: one row per
@@ -782,14 +787,14 @@ is regenerated on read. Open ends are written as empty cells. A
 <span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a><span class="co">#&gt;  vl_score_01 numeric      2 (40.000000;55.000000] 40.00 55.00       &lt;NA&gt;</span></span>
 <span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a><span class="co">#&gt;  vl_score_01 numeric      3 (55.000000;70.000000] 55.00 70.00       &lt;NA&gt;</span></span>
 <span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a><span class="co">#&gt;  vl_score_01 numeric      4      (70.000000;+Inf] 70.00    NA       &lt;NA&gt;</span></span>
-<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      1      (-Inf;42.700000]    NA 42.70       &lt;NA&gt;</span></span>
-<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      2 (42.700000;45.600000] 42.70 45.60       &lt;NA&gt;</span></span>
-<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      3 (45.600000;48.660000] 45.60 48.66       &lt;NA&gt;</span></span>
-<span id="cb20-12"><a href="#cb20-12" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      4 (48.660000;58.030000] 48.66 58.03       &lt;NA&gt;</span></span>
-<span id="cb20-13"><a href="#cb20-13" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      5 (58.030000;64.440000] 58.03 64.44       &lt;NA&gt;</span></span>
-<span id="cb20-14"><a href="#cb20-14" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      6 (64.440000;70.580000] 64.44 70.58       &lt;NA&gt;</span></span>
-<span id="cb20-15"><a href="#cb20-15" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      7      (70.580000;+Inf] 70.58    NA       &lt;NA&gt;</span></span>
-<span id="cb20-16"><a href="#cb20-16" tabindex="-1"></a><span class="co">#&gt;  vl_score_03 numeric      1      (-Inf;73.310000]    NA 73.31       &lt;NA&gt;</span></span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      1           (-Inf;42.7]    NA 42.70       &lt;NA&gt;</span></span>
+<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      2           (42.7;45.6] 42.70 45.60       &lt;NA&gt;</span></span>
+<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      3          (45.6;48.66] 45.60 48.66       &lt;NA&gt;</span></span>
+<span id="cb20-12"><a href="#cb20-12" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      4         (48.66;58.03] 48.66 58.03       &lt;NA&gt;</span></span>
+<span id="cb20-13"><a href="#cb20-13" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      5         (58.03;64.44] 58.03 64.44       &lt;NA&gt;</span></span>
+<span id="cb20-14"><a href="#cb20-14" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      6         (64.44;70.58] 64.44 70.58       &lt;NA&gt;</span></span>
+<span id="cb20-15"><a href="#cb20-15" tabindex="-1"></a><span class="co">#&gt;  vl_score_02 numeric      7          (70.58;+Inf] 70.58    NA       &lt;NA&gt;</span></span>
+<span id="cb20-16"><a href="#cb20-16" tabindex="-1"></a><span class="co">#&gt;  vl_score_03 numeric      1          (-Inf;73.31]    NA 73.31       &lt;NA&gt;</span></span>
 <span id="cb20-17"><a href="#cb20-17" tabindex="-1"></a><span class="co">#&gt;  is_other  source                                     reason</span></span>
 <span id="cb20-18"><a href="#cb20-18" tabindex="-1"></a><span class="co">#&gt;     FALSE  manual policy bands 40/55/70 used by underwriting</span></span>
 <span id="cb20-19"><a href="#cb20-19" tabindex="-1"></a><span class="co">#&gt;     FALSE  manual policy bands 40/55/70 used by underwriting</span></span>
@@ -841,10 +846,10 @@ accepted on the analyst’s behalf.</p>
 <span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>imported<span class="sc">$</span>vl_score_01<span class="sc">$</span>imported_reason</span>
 <span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a><span class="co">#&gt; [1] &quot;reviewer: first cut moved to 42 to match the bureau band&quot;</span></span>
 <span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>imported<span class="sc">$</span>vl_score_01</span>
-<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing_proposal&gt; P008 vl_score_01 | breaks = c(42, 55, 70) | 2026-12-05 21:08</span></span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a><span class="co">#&gt; &lt;scr_classing_proposal&gt; P008 vl_score_01 | breaks = c(42, 55, 70) | 2026-12-17 19:35</span></span>
 <span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a><span class="co">#&gt;                         optimal    current     manual      delta</span></span>
 <span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a><span class="co">#&gt;   n_bins                      7          4          4         -3</span></span>
-<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a><span class="co">#&gt;   iv_train               0.3965     0.2993     0.2990    -0.0975</span></span>
+<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a><span class="co">#&gt;   iv_train               0.3850     0.2993     0.2990    -0.0860</span></span>
 <span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a><span class="co">#&gt;   iv_holdout             0.2862     0.2740     0.2631    -0.0231</span></span>
 <span id="cb24-12"><a href="#cb24-12" tabindex="-1"></a><span class="co">#&gt;   iv_ratio               0.7435     0.9236     0.8867     0.1432</span></span>
 <span id="cb24-13"><a href="#cb24-13" tabindex="-1"></a><span class="co">#&gt;   ks                     0.2669     0.2472     0.2472    -0.0197</span></span>
@@ -883,14 +888,14 @@ rebuilt.</p>
 <span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>res2</span>
 <span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_result&gt; target &quot;default&quot;</span></span>
 <span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a><span class="co">#&gt;   4,200 rows (train 2,800 / hold-out 1,400) | split out-of-time at 2026-05-01</span></span>
-<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a><span class="co">#&gt;   event: 14.25% on train, 14.50% on hold-out | 0.5s</span></span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a><span class="co">#&gt;   event: 14.25% on train, 14.50% on hold-out | 0.7s</span></span>
 <span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a><span class="co">#&gt;   convention: risk (target=1 is the bad case)</span></span>
 <span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a><span class="co">#&gt; Funnel</span></span>
 <span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a><span class="co">#&gt;   candidates        37 ############################</span></span>
 <span id="cb26-10"><a href="#cb26-10" tabindex="-1"></a><span class="co">#&gt;   1. triage         37 ############################</span></span>
 <span id="cb26-11"><a href="#cb26-11" tabindex="-1"></a><span class="co">#&gt;   2. binning        37 ############################</span></span>
-<span id="cb26-12"><a href="#cb26-12" tabindex="-1"></a><span class="co">#&gt;   3. screening      20 ###############</span></span>
+<span id="cb26-12"><a href="#cb26-12" tabindex="-1"></a><span class="co">#&gt;   3. screening      19 ##############</span></span>
 <span id="cb26-13"><a href="#cb26-13" tabindex="-1"></a><span class="co">#&gt;   4. hold-out       16 ############</span></span>
 <span id="cb26-14"><a href="#cb26-14" tabindex="-1"></a><span class="co">#&gt;   5. correlation    12 #########</span></span>
 <span id="cb26-15"><a href="#cb26-15" tabindex="-1"></a><span class="co">#&gt;   6. consensus      12 #########</span></span>
@@ -898,15 +903,15 @@ rebuilt.</p>
 <span id="cb26-17"><a href="#cb26-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb26-18"><a href="#cb26-18" tabindex="-1"></a><span class="co">#&gt; Approved: 12</span></span>
 <span id="cb26-19"><a href="#cb26-19" tabindex="-1"></a><span class="co">#&gt;    1. vl_score_01                                  IV  0.299  KS 0.247</span></span>
-<span id="cb26-20"><a href="#cb26-20" tabindex="-1"></a><span class="co">#&gt;    2. vl_redundant                                 IV  0.180  KS 0.160</span></span>
-<span id="cb26-21"><a href="#cb26-21" tabindex="-1"></a><span class="co">#&gt;    3. vl_score_04                                  IV  0.128  KS 0.131</span></span>
-<span id="cb26-22"><a href="#cb26-22" tabindex="-1"></a><span class="co">#&gt;    4. ds_band                                      IV  0.081  KS 0.110</span></span>
-<span id="cb26-23"><a href="#cb26-23" tabindex="-1"></a><span class="co">#&gt;    5. vl_late                                      IV  0.071  KS 0.120</span></span>
+<span id="cb26-20"><a href="#cb26-20" tabindex="-1"></a><span class="co">#&gt;    2. vl_redundant                                 IV  0.179  KS 0.160</span></span>
+<span id="cb26-21"><a href="#cb26-21" tabindex="-1"></a><span class="co">#&gt;    3. vl_score_04                                  IV  0.125  KS 0.131</span></span>
+<span id="cb26-22"><a href="#cb26-22" tabindex="-1"></a><span class="co">#&gt;    4. ds_band                                      IV  0.080  KS 0.110</span></span>
+<span id="cb26-23"><a href="#cb26-23" tabindex="-1"></a><span class="co">#&gt;    5. vl_late                                      IV  0.070  KS 0.120</span></span>
 <span id="cb26-24"><a href="#cb26-24" tabindex="-1"></a><span class="co">#&gt;   ... (+7) - scr_selected() for the list</span></span>
 <span id="cb26-25"><a href="#cb26-25" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb26-26"><a href="#cb26-26" tabindex="-1"></a><span class="co">#&gt; Models (hold-out)</span></span>
-<span id="cb26-27"><a href="#cb26-27" tabindex="-1"></a><span class="co">#&gt;   glmnet    AUC 0.7267 [0.6893, 0.7663]  KS 0.3335</span></span>
-<span id="cb26-28"><a href="#cb26-28" tabindex="-1"></a><span class="co">#&gt;   xgboost   AUC 0.7294 [0.6859, 0.7716]  KS 0.3540</span></span>
+<span id="cb26-27"><a href="#cb26-27" tabindex="-1"></a><span class="co">#&gt;   glmnet    AUC 0.7267 [0.6889, 0.7663]  KS 0.3357</span></span>
+<span id="cb26-28"><a href="#cb26-28" tabindex="-1"></a><span class="co">#&gt;   xgboost   AUC 0.7298 [0.6889, 0.7712]  KS 0.3535</span></span>
 <span id="cb26-29"><a href="#cb26-29" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb26-30"><a href="#cb26-30" tabindex="-1"></a><span class="co">#&gt; Warnings</span></span>
 <span id="cb26-31"><a href="#cb26-31" tabindex="-1"></a><span class="co">#&gt;   - 3 derived flag(s) outside the deliverable by policy (allow_derived_final)</span></span>
@@ -973,20 +978,20 @@ manually binned variable are distributed over its four policy bands.</p>
 <span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a>sc</span>
 <span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a><span class="co">#&gt; &lt;scr_scorecard&gt; target &quot;default&quot; | 12 variables | higher_is_safer</span></span>
 <span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a><span class="co">#&gt;   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression</span></span>
-<span id="cb30-5"><a href="#cb30-5" tabindex="-1"></a><span class="co">#&gt;   score = 489.4973 + -27.4006 * logit | base_points = 539</span></span>
-<span id="cb30-6"><a href="#cb30-6" tabindex="-1"></a><span class="co">#&gt;   train    n 2,800   AUC 0.7857 [0.7699, 0.8038]  KS 0.4417  Gini 0.5714</span></span>
-<span id="cb30-7"><a href="#cb30-7" tabindex="-1"></a><span class="co">#&gt;   holdout  n 1,400   AUC 0.7338 [0.6982, 0.7723]  KS 0.3488  Gini 0.4676</span></span>
-<span id="cb30-8"><a href="#cb30-8" tabindex="-1"></a><span class="co">#&gt;   score PSI (hold-out): 0.0050 - fixed: stable | adjusted (0.0181): stable</span></span>
+<span id="cb30-5"><a href="#cb30-5" tabindex="-1"></a><span class="co">#&gt;   score = 489.5117 + -27.4168 * logit | base_points = 539</span></span>
+<span id="cb30-6"><a href="#cb30-6" tabindex="-1"></a><span class="co">#&gt;   train    n 2,800   AUC 0.7859 [0.7701, 0.8040]  KS 0.4454  Gini 0.5718</span></span>
+<span id="cb30-7"><a href="#cb30-7" tabindex="-1"></a><span class="co">#&gt;   holdout  n 1,400   AUC 0.7343 [0.6988, 0.7725]  KS 0.3463  Gini 0.4686</span></span>
+<span id="cb30-8"><a href="#cb30-8" tabindex="-1"></a><span class="co">#&gt;   score PSI (hold-out): 0.0052 - fixed: stable | adjusted (0.0181): stable</span></span>
 <span id="cb30-9"><a href="#cb30-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb30-10"><a href="#cb30-10" tabindex="-1"></a><span class="co">#&gt; Points (first rows)</span></span>
 <span id="cb30-11"><a href="#cb30-11" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (-Inf;42.000000]             -0.893      28</span></span>
 <span id="cb30-12"><a href="#cb30-12" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (42.000000;55.000000]        -0.375      12</span></span>
 <span id="cb30-13"><a href="#cb30-13" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (55.000000;70.000000]         0.384     -12</span></span>
 <span id="cb30-14"><a href="#cb30-14" tabindex="-1"></a><span class="co">#&gt;   vl_score_01                  (70.000000;+Inf]              0.904     -29</span></span>
-<span id="cb30-15"><a href="#cb30-15" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 (-Inf;42.780000]             -0.828      23</span></span>
-<span id="cb30-16"><a href="#cb30-16" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 (42.780000;48.420000]        -0.230       6</span></span>
-<span id="cb30-17"><a href="#cb30-17" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 (48.420000;58.070000]        -0.161       5</span></span>
-<span id="cb30-18"><a href="#cb30-18" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 (58.070000;64.480000]         0.030      -1</span></span>
+<span id="cb30-15"><a href="#cb30-15" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 (-Inf;42.78]                 -0.819      23</span></span>
+<span id="cb30-16"><a href="#cb30-16" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 (42.78;48.42]                -0.227       6</span></span>
+<span id="cb30-17"><a href="#cb30-17" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 (48.42;58.07]                -0.164       5</span></span>
+<span id="cb30-18"><a href="#cb30-18" tabindex="-1"></a><span class="co">#&gt;   vl_redundant                 (58.07;64.48]                 0.029      -1</span></span>
 <span id="cb30-19"><a href="#cb30-19" tabindex="-1"></a><span class="co">#&gt;   ... (+50 rows)</span></span>
 <span id="cb30-20"><a href="#cb30-20" tabindex="-1"></a>sc<span class="sc">$</span>points[variable <span class="sc">==</span> <span class="st">&quot;vl_score_01&quot;</span>, .(variable, bin, woe, points)]</span>
 <span id="cb30-21"><a href="#cb30-21" tabindex="-1"></a><span class="co">#&gt;       variable                   bin        woe points</span></span>
@@ -1008,10 +1013,10 @@ the benchmark:</p>
 <span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a>      <span class="fu">scr_score_metrics</span>(sc)[, .(<span class="at">card =</span> <span class="st">&quot;manual&quot;</span>, sample, auc, auc_lo, auc_hi, ks)])</span>
 <span id="cb31-4"><a href="#cb31-4" tabindex="-1"></a><span class="co">#&gt;       card  sample       auc    auc_lo    auc_hi        ks</span></span>
 <span id="cb31-5"><a href="#cb31-5" tabindex="-1"></a><span class="co">#&gt;     &lt;char&gt;  &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span id="cb31-6"><a href="#cb31-6" tabindex="-1"></a><span class="co">#&gt; 1: optimal   train 0.7935697 0.7805241 0.8151222 0.4456476</span></span>
-<span id="cb31-7"><a href="#cb31-7" tabindex="-1"></a><span class="co">#&gt; 2: optimal holdout 0.7320065 0.6986775 0.7704350 0.3553136</span></span>
-<span id="cb31-8"><a href="#cb31-8" tabindex="-1"></a><span class="co">#&gt; 3:  manual   train 0.7857054 0.7699202 0.8038158 0.4417238</span></span>
-<span id="cb31-9"><a href="#cb31-9" tabindex="-1"></a><span class="co">#&gt; 4:  manual holdout 0.7338070 0.6982033 0.7723350 0.3488030</span></span></code></pre></div>
+<span id="cb31-6"><a href="#cb31-6" tabindex="-1"></a><span class="co">#&gt; 1: optimal   train 0.7934946 0.7804642 0.8149768 0.4497395</span></span>
+<span id="cb31-7"><a href="#cb31-7" tabindex="-1"></a><span class="co">#&gt; 2: optimal holdout 0.7322699 0.6984546 0.7706939 0.3554864</span></span>
+<span id="cb31-8"><a href="#cb31-8" tabindex="-1"></a><span class="co">#&gt; 3:  manual   train 0.7858766 0.7700646 0.8040028 0.4454065</span></span>
+<span id="cb31-9"><a href="#cb31-9" tabindex="-1"></a><span class="co">#&gt; 4:  manual holdout 0.7342844 0.6987505 0.7725122 0.3462968</span></span></code></pre></div>
 <p>On hold-out the manual card gives up about 0.005 of AUC and 0.03 of
 KS, well inside the bootstrap interval of either card. Whether policy
 bands, a two-region grouping, a forced bureau variable and a dropped
@@ -1053,11 +1058,11 @@ points for <code>ds_region</code> in one of the two regions.</p>
 <span id="cb33-9"><a href="#cb33-9" tabindex="-1"></a><span class="fu">scr_apply</span>(sc, new, <span class="at">what =</span> <span class="st">&quot;points&quot;</span>)[, .(score, score_points, vl_score_01_points, ds_region_points)]</span>
 <span id="cb33-10"><a href="#cb33-10" tabindex="-1"></a><span class="co">#&gt;       score score_points vl_score_01_points ds_region_points</span></span>
 <span id="cb33-11"><a href="#cb33-11" tabindex="-1"></a><span class="co">#&gt;       &lt;num&gt;        &lt;num&gt;              &lt;num&gt;            &lt;num&gt;</span></span>
-<span id="cb33-12"><a href="#cb33-12" tabindex="-1"></a><span class="co">#&gt; 1: 547.6196          546                -29                5</span></span>
-<span id="cb33-13"><a href="#cb33-13" tabindex="-1"></a><span class="co">#&gt; 2: 577.9444          578                 28                5</span></span>
-<span id="cb33-14"><a href="#cb33-14" tabindex="-1"></a><span class="co">#&gt; 3: 521.1997          522                -12                5</span></span>
-<span id="cb33-15"><a href="#cb33-15" tabindex="-1"></a><span class="co">#&gt; 4: 495.7344          495                -12              -15</span></span>
-<span id="cb33-16"><a href="#cb33-16" tabindex="-1"></a><span class="co">#&gt; 5: 550.4952          551                 12                5</span></span></code></pre></div>
+<span id="cb33-12"><a href="#cb33-12" tabindex="-1"></a><span class="co">#&gt; 1: 546.8039          547                -29                5</span></span>
+<span id="cb33-13"><a href="#cb33-13" tabindex="-1"></a><span class="co">#&gt; 2: 578.1685          577                 28                5</span></span>
+<span id="cb33-14"><a href="#cb33-14" tabindex="-1"></a><span class="co">#&gt; 3: 521.6025          522                -12                5</span></span>
+<span id="cb33-15"><a href="#cb33-15" tabindex="-1"></a><span class="co">#&gt; 4: 496.2929          495                -12              -15</span></span>
+<span id="cb33-16"><a href="#cb33-16" tabindex="-1"></a><span class="co">#&gt; 5: 551.0257          551                 12                5</span></span></code></pre></div>
 <p><code>scr_sql()</code> emits the same thing for the database. The
 header carries the provenance line; for the two variables touched, the
 lines below show the frozen pre-processing, the WOE <code>CASE</code> on
@@ -1088,10 +1093,10 @@ whole points from that index.</p>
 <span id="cb34-22"><a href="#cb34-22" tabindex="-1"></a><span class="co">#&gt;     WHEN ds_region IN (&#39;EAST&#39;, &#39;WEST&#39;, &#39;CENTRE&#39;) THEN 2</span></span>
 <span id="cb34-23"><a href="#cb34-23" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">tail</span>(sql, <span class="dv">8</span>), <span class="at">sep =</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb34-24"><a href="#cb34-24" tabindex="-1"></a><span class="co">#&gt;       CASE vl_score_06_idx WHEN 1 THEN 9 WHEN 2 THEN 4 WHEN 3 THEN 0 WHEN 4 THEN -4 WHEN 5 THEN -4 WHEN 6 THEN -5 WHEN 7 THEN -13 ELSE 0 </span><span class="re">END</span><span class="co"> AS vl_score_06_points,</span></span>
-<span id="cb34-25"><a href="#cb34-25" tabindex="-1"></a><span class="co">#&gt;       CASE vl_score_05_idx WHEN 1 THEN 7 WHEN 2 THEN -3 WHEN 3 THEN -9 WHEN 4 THEN -10 WHEN 5 THEN -15 ELSE 0 </span><span class="re">END</span><span class="co"> AS vl_score_05_points,</span></span>
-<span id="cb34-26"><a href="#cb34-26" tabindex="-1"></a><span class="co">#&gt;       CASE vl_score_07_idx WHEN 1 THEN 15 WHEN 2 THEN 7 WHEN 3 THEN 6 WHEN 4 THEN 1 WHEN 5 THEN -2 WHEN 6 THEN -8 ELSE 0 </span><span class="re">END</span><span class="co"> AS vl_score_07_points,</span></span>
+<span id="cb34-25"><a href="#cb34-25" tabindex="-1"></a><span class="co">#&gt;       CASE vl_score_05_idx WHEN 1 THEN 7 WHEN 2 THEN -3 WHEN 3 THEN -10 WHEN 4 THEN -9 WHEN 5 THEN -15 ELSE 0 </span><span class="re">END</span><span class="co"> AS vl_score_05_points,</span></span>
+<span id="cb34-26"><a href="#cb34-26" tabindex="-1"></a><span class="co">#&gt;       CASE vl_score_07_idx WHEN 1 THEN 15 WHEN 2 THEN 6 WHEN 3 THEN 6 WHEN 4 THEN 1 WHEN 5 THEN -2 WHEN 6 THEN -8 ELSE 0 </span><span class="re">END</span><span class="co"> AS vl_score_07_points,</span></span>
 <span id="cb34-27"><a href="#cb34-27" tabindex="-1"></a><span class="co">#&gt;       CASE ds_channel_idx WHEN 1 THEN 8 WHEN 2 THEN 4 WHEN 3 THEN -5 ELSE 0 </span><span class="re">END</span><span class="co"> AS ds_channel_points,</span></span>
-<span id="cb34-28"><a href="#cb34-28" tabindex="-1"></a><span class="co">#&gt;       CASE vl_hist_04_idx WHEN 1 THEN 19 WHEN 2 THEN 9 WHEN 3 THEN -3 ELSE 0 </span><span class="re">END</span><span class="co"> AS vl_hist_04_points,</span></span>
+<span id="cb34-28"><a href="#cb34-28" tabindex="-1"></a><span class="co">#&gt;       CASE vl_hist_04_idx WHEN 1 THEN 18 WHEN 2 THEN 9 WHEN 3 THEN -3 ELSE 0 </span><span class="re">END</span><span class="co"> AS vl_hist_04_points,</span></span>
 <span id="cb34-29"><a href="#cb34-29" tabindex="-1"></a><span class="co">#&gt;       CASE vl_score_03_idx WHEN 1 THEN 3 WHEN 2 THEN -22 WHEN 3 THEN -19 ELSE 0 </span><span class="re">END</span><span class="co"> AS vl_score_03_points</span></span>
 <span id="cb34-30"><a href="#cb34-30" tabindex="-1"></a><span class="co">#&gt;   FROM woe_scr</span></span>
 <span id="cb34-31"><a href="#cb34-31" tabindex="-1"></a><span class="co">#&gt; ) pts;</span></span></code></pre></div>

@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # PD module: master scale, calibration of the alignment, grades on the score,
 # margin of conservatism, floors, migration, validation battery, PIT/TTC
 # bridge, SQL equivalence, backends and the workbook.
@@ -32,10 +36,19 @@ test_that("the intercept shift moves the mean PD to the central tendency exactly
   expect_equal(cal$mean_pd_after, 0.06, tolerance = 1e-10)
   expect_equal(cal$slope_ratio, 1)
   expect_equal(cal$alignment$calibration$slope, sc$alignment$calibration$slope)
-  # King-Zeng closed form is the prior shift, the exact root is close to it
+  # King-Zeng closed form is the prior shift
   ybar <- mean(ho$y)
   expect_equal(cal$shift_prior, log(0.06 * (1 - ybar) / (0.94 * ybar)))
-  expect_lt(abs(cal$shift - cal$shift_prior), 0.1)
+  # a downward odds rescaling is convex in the PD, so by Jensen's inequality the
+  # closed form at the mean PD leaves the mean above the target: the root is lower
+  m0 <- cal$mean_pd_before
+  closed <- log(0.06 * (1 - m0) / (0.94 * m0))
+  expect_gt(m0, 0.06)
+  expect_gt(mean(stats::plogis(stats::qlogis(predict(sc$alignment, ho$link, type = "prob")) + closed)), 0.06)
+  expect_lt(cal$shift, closed)
+  # without dispersion of the PD the closed form is the exact root
+  flat <- scr_calibrate(rep(stats::qlogis(0.2), 50), target = 0.06, y = rep(c(1, 0, 0, 0, 0), 10))
+  expect_equal(flat$shift, flat$shift_prior, tolerance = 1e-8)
   # the same rank order: the AUC of the calibrated PD equals the hold-out AUC of the score
   auc0 <- sc$metrics[sample == "holdout", auc]
   expect_equal(scr_metrics(p, ho$y, ci = FALSE)$auc, auc0, tolerance = 1e-12)

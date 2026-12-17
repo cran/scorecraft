@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # One score on many segments: the AUC and its DeLong error against the
 # row-level estimators, the indirect standardization and the slope against
 # manual computations and glm(), the chi-square test and the actions.

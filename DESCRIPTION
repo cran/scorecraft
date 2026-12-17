@@ -1,6 +1,6 @@
 Package: scorecraft
 Title: Scorecard Development and Internal Ratings-Based Risk Parameters
-Version: 0.3.3
+Version: 0.3.5
 Authors@R: c(
     person("Jose Evandeilton", "Lopes", email = "evandeilton@gmail.com",
            role = c("aut", "cre", "cph"))
@@ -52,8 +52,8 @@ Config/testthat/edition: 3
 Config/testthat/parallel: false
 Config/roxygen2/version: 8.1.0
 NeedsCompilation: yes
-Packaged: 2026-12-06 00:08:31 UTC; evandeilton
+Packaged: 2026-12-17 22:35:38 UTC; evandeilton
 Author: Jose Evandeilton Lopes [aut, cre, cph]
 Maintainer: Jose Evandeilton Lopes <evandeilton@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-12-06 00:40:02 UTC
+Date/Publication: 2026-12-17 23:40:02 UTC

@@ -571,24 +571,34 @@ target dropped, so that neither becomes a candidate for the other.</p>
 <span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a></span>
 <span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>res_risk <span class="ot">&lt;-</span> <span class="fu">scr_select</span>(scr_demo, <span class="st">&quot;default&quot;</span>, <span class="at">config =</span> cfg_risk, <span class="at">drop =</span> <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;churn&quot;</span>),</span>
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>                       <span class="at">date_col =</span> <span class="st">&quot;ref_date&quot;</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>res_prop <span class="ot">&lt;-</span> <span class="fu">scr_select</span>(scr_demo, <span class="st">&quot;churn&quot;</span>, <span class="at">config =</span> cfg_prop, <span class="at">drop =</span> <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;default&quot;</span>),</span>
-<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>                       <span class="at">date_col =</span> <span class="st">&quot;ref_date&quot;</span>)</span>
-<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>sc_risk <span class="ot">&lt;-</span> <span class="fu">scr_scorecard</span>(res_risk)</span>
-<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>sc_prop <span class="ot">&lt;-</span> <span class="fu">scr_scorecard</span>(res_prop)</span></code></pre></div>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; Warning: 7 feature(s) do not meet the binning constraints (see summary columns</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met;</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff):</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp,</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>res_prop <span class="ot">&lt;-</span> <span class="fu">scr_select</span>(scr_demo, <span class="st">&quot;churn&quot;</span>, <span class="at">config =</span> cfg_prop, <span class="at">drop =</span> <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;default&quot;</span>),</span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>                       <span class="at">date_col =</span> <span class="st">&quot;ref_date&quot;</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt; Warning: 5 feature(s) do not meet the binning constraints (see summary columns</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt; min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met;</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff):</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co">#&gt; vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp,</span></span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt; vl_partial_01__sp.</span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a>sc_risk <span class="ot">&lt;-</span> <span class="fu">scr_scorecard</span>(res_risk)</span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a>sc_prop <span class="ot">&lt;-</span> <span class="fu">scr_scorecard</span>(res_prop)</span></code></pre></div>
 <p>Both scorecards declare the same scale, 600/50/20, but the two
 alignment objects differ in direction and in odds orientation, and
 therefore in the sign of the map from logit to points.</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>sc_risk<span class="sc">$</span>alignment</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt; &lt;scr_align&gt; 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer</span></span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;   factor = 28.853901 | offset = 487.122876</span></span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;   calibration: ln(odds) = 0.078349 + -0.950748 * raw  (adj. R2 = 0.9751, 10 bands)</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt;   score = 489.383560 + -27.432782 * raw</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;   calibration: ln(odds) = 0.065313 + -0.956631 * raw  (adj. R2 = 0.9858, 10 bands)</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt;   score = 489.007401 + -27.602523 * raw</span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>sc_prop<span class="sc">$</span>alignment</span>
 <span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; &lt;scr_align&gt; 600 points at odds 50:1 (event:safe), PDO 20 | higher_is_riskier</span></span>
 <span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt;   factor = 28.853901 | offset = 487.122876</span></span>
-<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt;   calibration: ln(odds) = -0.003811 + 0.994038 * raw  (adj. R2 = 0.9945, 10 bands)</span></span>
-<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt;   score = 487.012920 + 28.681881 * raw</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt;   calibration: ln(odds) = 0.001163 + 1.001310 * raw  (adj. R2 = 0.9922, 10 bands)</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt;   score = 487.156423 + 28.891702 * raw</span></span>
 <span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="fu">c</span>(<span class="at">risk =</span> sc_risk<span class="sc">$</span>odds_orientation, <span class="at">propensity =</span> sc_prop<span class="sc">$</span>odds_orientation)</span>
 <span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt;         risk   propensity </span></span>
 <span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt; &quot;safe:event&quot; &quot;event:safe&quot;</span></span></code></pre></div>
@@ -600,13 +610,13 @@ read.</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">scr_score_metrics</span>(sc_risk)[, .(sample, direction, auc, auc_lo, auc_hi, ks)]</span>
 <span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="co">#&gt;     sample       direction       auc    auc_lo    auc_hi        ks</span></span>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt;     &lt;char&gt;          &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; 1:   train higher_is_safer 0.7935697 0.7805241 0.8151222 0.4456476</span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; 2: holdout higher_is_safer 0.7320065 0.6986775 0.7704350 0.3553136</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; 1:   train higher_is_safer 0.7934946 0.7804642 0.8149768 0.4497395</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; 2: holdout higher_is_safer 0.7322699 0.6984546 0.7706939 0.3554864</span></span>
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="fu">scr_score_metrics</span>(sc_prop)[, .(sample, direction, auc, auc_lo, auc_hi, ks)]</span>
 <span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt;     sample         direction       auc    auc_lo    auc_hi        ks</span></span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt;     &lt;char&gt;            &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; 1:   train higher_is_riskier 0.7417108 0.7222526 0.7572175 0.3662643</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; 2: holdout higher_is_riskier 0.7322654 0.7096959 0.7646937 0.3399513</span></span></code></pre></div>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; 1:   train higher_is_riskier 0.7416895 0.7221286 0.7572041 0.3667767</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; 2: holdout higher_is_riskier 0.7323065 0.7097827 0.7646746 0.3415945</span></span></code></pre></div>
 <p>Compare the mean score by outcome on hold-out. Under risk, events
 score lower; under propensity, events score higher. The same points
 scale, read the other way round.</p>
@@ -616,10 +626,10 @@ scale, read the other way round.</p>
 <span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>)[<span class="fu">order</span>(scorecard, y)]</span>
 <span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt;        y          scorecard     n mean_score</span></span>
 <span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt;    &lt;int&gt;             &lt;char&gt; &lt;int&gt;      &lt;num&gt;</span></span>
-<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; 1:     0 churn (propensity)   976      449.3</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; 1:     0 churn (propensity)   976      449.2</span></span>
 <span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt; 2:     1 churn (propensity)   424      472.7</span></span>
 <span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt; 3:     0     default (risk)  1197      556.6</span></span>
-<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt; 4:     1     default (risk)   203      529.4</span></span></code></pre></div>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt; 4:     1     default (risk)   203      529.2</span></span></code></pre></div>
 <p>Reading a risk score as if it were a propensity score is the same
 error in reverse: <code>scr_metrics()</code> with the wrong
 <code>higher_is_event</code> returns one minus the AUC.</p>
@@ -627,7 +637,7 @@ error in reverse: <code>scr_metrics()</code> with the wrong
 <span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="fu">c</span>(<span class="at">read_as_safer  =</span> <span class="fu">scr_metrics</span>(s<span class="sc">$</span>score, s<span class="sc">$</span>y, <span class="at">higher_is_event =</span> <span class="cn">FALSE</span>, <span class="at">ci =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>auc,</span>
 <span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">read_as_riskier =</span> <span class="fu">scr_metrics</span>(s<span class="sc">$</span>score, s<span class="sc">$</span>y, <span class="at">higher_is_event =</span> <span class="cn">TRUE</span>,  <span class="at">ci =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>auc)</span>
 <span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt;   read_as_safer read_as_riskier </span></span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt;       0.7320065       0.2679935</span></span></code></pre></div>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt;       0.7322699       0.2677301</span></span></code></pre></div>
 </div>
 <div id="from-logit-to-points" class="section level2">
 <h2>4. From logit to points</h2>
@@ -649,17 +659,17 @@ points are rounded.</p>
 <span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="fu">c</span>(<span class="at">a =</span> al<span class="sc">$</span>a, <span class="at">b =</span> al<span class="sc">$</span>b, <span class="at">alpha =</span> <span class="fu">unname</span>(sc_risk<span class="sc">$</span>coef[<span class="st">&quot;(Intercept)&quot;</span>]),</span>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">base_exact =</span> sc_risk<span class="sc">$</span>base_points_raw, <span class="at">base_points =</span> sc_risk<span class="sc">$</span>base_points)</span>
 <span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt;           a           b       alpha  base_exact base_points </span></span>
-<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt;  489.383560  -27.432782   -1.792104  538.545958  539.000000</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt;  489.007401  -27.602523   -1.798308  538.645251  539.000000</span></span>
 <span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>sc_risk<span class="sc">$</span>points[variable <span class="sc">==</span> <span class="st">&quot;vl_score_01&quot;</span>, .(bin, woe, coef, <span class="at">points_raw =</span> <span class="fu">round</span>(points_raw, <span class="dv">2</span>), points)]</span>
-<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">#&gt;                      bin        woe     coef points_raw points</span></span>
-<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt;                   &lt;char&gt;      &lt;num&gt;    &lt;num&gt;      &lt;num&gt;  &lt;num&gt;</span></span>
-<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt; 1:      (-Inf;33.360000] -2.0625356 1.142572      64.65     65</span></span>
-<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; 2: (33.360000;48.060000] -0.6204465 1.142572      19.45     19</span></span>
-<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a><span class="co">#&gt; 3: (48.060000;53.880000] -0.4304742 1.142572      13.49     13</span></span>
-<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a><span class="co">#&gt; 4: (53.880000;57.400000]  0.1518430 1.142572      -4.76     -5</span></span>
-<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a><span class="co">#&gt; 5: (57.400000;59.750000]  0.3142715 1.142572      -9.85    -10</span></span>
-<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a><span class="co">#&gt; 6: (59.750000;63.940000]  0.3732935 1.142572     -11.70    -12</span></span>
-<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a><span class="co">#&gt; 7:      (63.940000;+Inf]  0.7957456 1.142572     -24.94    -25</span></span></code></pre></div>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">#&gt;              bin        woe    coef points_raw points</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt;           &lt;char&gt;      &lt;num&gt;   &lt;num&gt;      &lt;num&gt;  &lt;num&gt;</span></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt; 1:  (-Inf;33.36] -1.9191769 1.15658      61.27     61</span></span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; 2: (33.36;48.06] -0.6210543 1.15658      19.83     20</span></span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a><span class="co">#&gt; 3: (48.06;53.88] -0.4290538 1.15658      13.70     14</span></span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a><span class="co">#&gt; 4:  (53.88;57.4]  0.1521326 1.15658      -4.86     -5</span></span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a><span class="co">#&gt; 5:  (57.4;59.75]  0.3170771 1.15658     -10.12    -10</span></span>
+<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a><span class="co">#&gt; 6: (59.75;63.94]  0.3727526 1.15658     -11.90    -12</span></span>
+<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a><span class="co">#&gt; 7:  (63.94;+Inf]  0.7908919 1.15658     -25.25    -25</span></span></code></pre></div>
 <p>A risky bin has a positive WOE, the coefficient is positive and
 <code>b</code> is negative under <code>higher_is_safer</code>, so the
 riskiest bin of <code>vl_score_01</code> loses 30 points and the safest
@@ -674,11 +684,11 @@ one constant and twelve bin points.</p>
 <span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>           <span class="at">check =</span> sc_risk<span class="sc">$</span>base_points <span class="sc">+</span> <span class="fu">rowSums</span>(var_pts), <span class="at">diff =</span> <span class="fu">round</span>(score <span class="sc">-</span> score_points, <span class="dv">2</span>))]</span>
 <span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt;     score score_points check  diff</span></span>
 <span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt;     &lt;num&gt;        &lt;num&gt; &lt;num&gt; &lt;num&gt;</span></span>
-<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="co">#&gt; 1: 547.90          549   549 -1.10</span></span>
-<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="co">#&gt; 2: 563.50          563   563  0.50</span></span>
-<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt; 3: 559.37          560   560 -0.63</span></span>
-<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="co">#&gt; 4: 503.64          503   503  0.64</span></span>
-<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; 5: 527.71          528   528 -0.29</span></span></code></pre></div>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="co">#&gt; 1: 547.04          548   548 -0.96</span></span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="co">#&gt; 2: 564.02          564   564  0.02</span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt; 3: 559.63          560   560 -0.37</span></span>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="co">#&gt; 4: 503.92          503   503  0.92</span></span>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; 5: 528.07          528   528  0.07</span></span></code></pre></div>
 </div>
 <div id="do-the-odds-double-every-pdo" class="section level2">
 <h2>5. Do the odds double every PDO?</h2>
@@ -694,21 +704,21 @@ them.</p>
 <span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>                         <span class="at">odds =</span> <span class="fu">round</span>(odds, <span class="dv">2</span>), <span class="at">scale_odds =</span> <span class="fu">round</span>(scale_odds, <span class="dv">2</span>))]</span>
 <span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a><span class="co">#&gt;           band     n events mean_score  odds scale_odds</span></span>
 <span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="co">#&gt;         &lt;char&gt; &lt;int&gt;  &lt;int&gt;      &lt;num&gt; &lt;num&gt;      &lt;num&gt;</span></span>
-<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="co">#&gt;  1: [-Inf,508]   138     49      492.5  1.81       1.21</span></span>
-<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co">#&gt;  2:  (508,522]   114     34      515.9  2.33       2.71</span></span>
-<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#&gt;  3:  (522,533]   164     31      527.8  4.24       4.09</span></span>
-<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt;  4:  (533,543]   126     20      538.4  5.20       5.91</span></span>
-<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a><span class="co">#&gt;  5:  (543,551]   156     24      547.2  5.41       8.01</span></span>
-<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a><span class="co">#&gt;  6:  (551,561]   162     21      555.7  6.58      10.78</span></span>
-<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a><span class="co">#&gt;  7:  (561,571]   127      9      565.7 12.47      15.21</span></span>
-<span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a><span class="co">#&gt;  8:  (571,580]   124      7      575.5 15.67      21.40</span></span>
-<span id="cb17-15"><a href="#cb17-15" tabindex="-1"></a><span class="co">#&gt;  9:  (580,595]   121      3      587.1 33.86      31.98</span></span>
-<span id="cb17-16"><a href="#cb17-16" tabindex="-1"></a><span class="co">#&gt; 10: (595, Inf]   168      5      612.6 29.73      77.35</span></span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="co">#&gt;  1: [-Inf,507]   137     48      492.0  1.85       1.18</span></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co">#&gt;  2:  (507,522]   119     35      515.8  2.38       2.70</span></span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#&gt;  3:  (522,533]   161     31      527.8  4.14       4.09</span></span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt;  4:  (533,543]   126     19      538.5  5.51       5.92</span></span>
+<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a><span class="co">#&gt;  5:  (543,552]   154     25      547.3  5.08       8.04</span></span>
+<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a><span class="co">#&gt;  6:  (552,561]   162     21      555.8  6.58      10.82</span></span>
+<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a><span class="co">#&gt;  7:  (561,571]   131      9      566.0 12.89      15.39</span></span>
+<span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a><span class="co">#&gt;  8:  (571,580]   116      6      575.7 17.00      21.52</span></span>
+<span id="cb17-15"><a href="#cb17-15" tabindex="-1"></a><span class="co">#&gt;  9:  (580,595]   122      4      586.7 26.33      31.56</span></span>
+<span id="cb17-16"><a href="#cb17-16" tabindex="-1"></a><span class="co">#&gt; 10: (595, Inf]   172      5      611.6 30.45      74.82</span></span>
 <span id="cb17-17"><a href="#cb17-17" tabindex="-1"></a>g[, .(<span class="at">pdo_implied =</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="fu">coef</span>(stats<span class="sc">::</span><span class="fu">lm</span>(log_odds <span class="sc">~</span> mean_score, <span class="at">weights =</span> n))[[<span class="dv">2</span>]]), by <span class="ot">=</span> sample]</span>
 <span id="cb17-18"><a href="#cb17-18" tabindex="-1"></a><span class="co">#&gt;     sample pdo_implied</span></span>
 <span id="cb17-19"><a href="#cb17-19" tabindex="-1"></a><span class="co">#&gt;     &lt;char&gt;       &lt;num&gt;</span></span>
 <span id="cb17-20"><a href="#cb17-20" tabindex="-1"></a><span class="co">#&gt; 1:   train    20.00000</span></span>
-<span id="cb17-21"><a href="#cb17-21" tabindex="-1"></a><span class="co">#&gt; 2: holdout    26.12174</span></span></code></pre></div>
+<span id="cb17-21"><a href="#cb17-21" tabindex="-1"></a><span class="co">#&gt; 2: holdout    26.48608</span></span></code></pre></div>
 <p>On train the implied PDO is 20 by construction: the same deciles fed
 the alignment regression. On hold-out the odds double every 24 points or
 so, and the safest band is well short of the scale (odds near 28 against
@@ -733,14 +743,14 @@ no points, no reason codes, <code>supports_scorecard = FALSE</code>.</p>
 <span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>sc_x<span class="sc">$</span>challenger<span class="sc">$</span>alignment</span>
 <span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a><span class="co">#&gt; &lt;scr_align&gt; 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer</span></span>
 <span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="co">#&gt;   factor = 28.853901 | offset = 487.122876</span></span>
-<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt;   calibration: ln(odds) = -1.262235 + -1.801829 * raw  (adj. R2 = 0.9837, 10 bands)</span></span>
-<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="co">#&gt;   score = 450.702481 + -51.989790 * raw</span></span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt;   calibration: ln(odds) = -1.236872 + -1.788202 * raw  (adj. R2 = 0.9791, 10 bands)</span></span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="co">#&gt;   score = 451.434303 + -51.596591 * raw</span></span>
 <span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="fu">rbind</span>(sc_x<span class="sc">$</span>challenger<span class="sc">$</span>metrics[, .(<span class="at">model =</span> <span class="st">&quot;xgboost challenger&quot;</span>, sample, auc, auc_lo, auc_hi, ks)],</span>
 <span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a>      <span class="fu">scr_score_metrics</span>(sc_x)[sample <span class="sc">==</span> <span class="st">&quot;holdout&quot;</span>, .(<span class="at">model =</span> <span class="st">&quot;scorecard&quot;</span>, sample, auc, auc_lo, auc_hi, ks)])</span>
 <span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a><span class="co">#&gt;                 model  sample       auc    auc_lo    auc_hi        ks</span></span>
 <span id="cb19-13"><a href="#cb19-13" tabindex="-1"></a><span class="co">#&gt;                &lt;char&gt;  &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span id="cb19-14"><a href="#cb19-14" tabindex="-1"></a><span class="co">#&gt; 1: xgboost challenger holdout 0.7218950 0.6791022 0.7618634 0.3387492</span></span>
-<span id="cb19-15"><a href="#cb19-15" tabindex="-1"></a><span class="co">#&gt; 2:          scorecard holdout 0.7320065 0.6986775 0.7704350 0.3553136</span></span></code></pre></div>
+<span id="cb19-14"><a href="#cb19-14" tabindex="-1"></a><span class="co">#&gt; 1: xgboost challenger holdout 0.7228539 0.6801853 0.7625270 0.3385763</span></span>
+<span id="cb19-15"><a href="#cb19-15" tabindex="-1"></a><span class="co">#&gt; 2:          scorecard holdout 0.7322699 0.6984546 0.7706939 0.3554864</span></span></code></pre></div>
 <p>The challenger’s alignment has its own intercept and slope: two
 engines, two raw scores, one declared scale. Here the slope is well
 above 1 in magnitude, which says the boosted logit is compressed (a few
@@ -756,14 +766,14 @@ one model would approve and the other would not:</p>
 <div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>sc_x<span class="sc">$</span>challenger<span class="sc">$</span>swapset</span>
 <span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a><span class="co">#&gt;    approval_rate n_swap_in n_swap_out event_rate_swap_in event_rate_swap_out</span></span>
 <span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="co">#&gt;            &lt;num&gt;     &lt;int&gt;      &lt;int&gt;              &lt;num&gt;               &lt;num&gt;</span></span>
-<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a><span class="co">#&gt; 1:           0.5        86         86          0.1627907           0.1046512</span></span>
-<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a><span class="co">#&gt; 2:           0.7        72         72          0.1944444           0.2083333</span></span>
-<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a><span class="co">#&gt; 3:           0.9        32         32          0.4062500           0.4062500</span></span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a><span class="co">#&gt; 1:           0.5        85         85          0.1529412           0.1058824</span></span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a><span class="co">#&gt; 2:           0.7        70         70          0.2000000           0.2142857</span></span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a><span class="co">#&gt; 3:           0.9        31         31          0.4516129           0.3870968</span></span>
 <span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a><span class="co">#&gt;    event_rate_champion event_rate_challenger</span></span>
 <span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a><span class="co">#&gt;                  &lt;num&gt;                 &lt;num&gt;</span></span>
-<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a><span class="co">#&gt; 1:          0.06142857            0.06857143</span></span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a><span class="co">#&gt; 1:          0.06142857            0.06714286</span></span>
 <span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a><span class="co">#&gt; 2:          0.09081633            0.08979592</span></span>
-<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a><span class="co">#&gt; 3:          0.12222222            0.12222222</span></span></code></pre></div>
+<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a><span class="co">#&gt; 3:          0.12222222            0.12380952</span></span></code></pre></div>
 <p>How to read one row, say <code>approval_rate = 0.5</code>:</p>
 <ul>
 <li>both models approve the safest half of hold-out by their own
@@ -794,10 +804,10 @@ warning signs) and <code>scr_core()</code> the variables approved on
 more than one target.</p>
 <div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>runs <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">default =</span> res_risk, <span class="at">churn =</span> res_prop)</span>
 <span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a><span class="fu">scr_compare</span>(runs)[, .(target, rows, event_rate, approved, best_model, auc, ks, relaxation)]</span>
-<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a><span class="co">#&gt;     target  rows event_rate approved best_model    auc    ks</span></span>
-<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="co">#&gt;     &lt;char&gt; &lt;int&gt;      &lt;num&gt;    &lt;int&gt;     &lt;char&gt;  &lt;num&gt; &lt;num&gt;</span></span>
-<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a><span class="co">#&gt; 1: default  4200     0.1425       12    xgboost 0.7294 0.354</span></span>
-<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a><span class="co">#&gt; 2:   churn  4200     0.2846        9     glmnet 0.7296 0.346</span></span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a><span class="co">#&gt;     target  rows event_rate approved best_model    auc     ks</span></span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="co">#&gt;     &lt;char&gt; &lt;int&gt;      &lt;num&gt;    &lt;int&gt;     &lt;char&gt;  &lt;num&gt;  &lt;num&gt;</span></span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a><span class="co">#&gt; 1: default  4200     0.1425       12    xgboost 0.7298 0.3535</span></span>
+<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a><span class="co">#&gt; 2:   churn  4200     0.2846        9     glmnet 0.7296 0.3471</span></span>
 <span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a><span class="co">#&gt;                relaxation</span></span>
 <span id="cb21-8"><a href="#cb21-8" tabindex="-1"></a><span class="co">#&gt;                    &lt;char&gt;</span></span>
 <span id="cb21-9"><a href="#cb21-9" tabindex="-1"></a><span class="co">#&gt; 1:                   none</span></span>
@@ -806,11 +816,11 @@ more than one target.</p>
 <span id="cb21-12"><a href="#cb21-12" tabindex="-1"></a><span class="co">#&gt;         feature n_targets mean_rank        targets</span></span>
 <span id="cb21-13"><a href="#cb21-13" tabindex="-1"></a><span class="co">#&gt;          &lt;char&gt;     &lt;int&gt;     &lt;num&gt;         &lt;char&gt;</span></span>
 <span id="cb21-14"><a href="#cb21-14" tabindex="-1"></a><span class="co">#&gt; 1: vl_redundant         2       2.0 churn, default</span></span>
-<span id="cb21-15"><a href="#cb21-15" tabindex="-1"></a><span class="co">#&gt; 2:  vl_score_04         2       3.0 churn, default</span></span>
-<span id="cb21-16"><a href="#cb21-16" tabindex="-1"></a><span class="co">#&gt; 3:  vl_score_06         2       6.0 churn, default</span></span>
-<span id="cb21-17"><a href="#cb21-17" tabindex="-1"></a><span class="co">#&gt; 4:  vl_score_05         2       6.0 churn, default</span></span>
-<span id="cb21-18"><a href="#cb21-18" tabindex="-1"></a><span class="co">#&gt; 5:    ds_region         2       6.5 churn, default</span></span>
-<span id="cb21-19"><a href="#cb21-19" tabindex="-1"></a><span class="co">#&gt; 6:  vl_score_07         2       7.5 churn, default</span></span>
+<span id="cb21-15"><a href="#cb21-15" tabindex="-1"></a><span class="co">#&gt; 2:  vl_score_04         2       3.5 churn, default</span></span>
+<span id="cb21-16"><a href="#cb21-16" tabindex="-1"></a><span class="co">#&gt; 3:  vl_score_05         2       5.5 churn, default</span></span>
+<span id="cb21-17"><a href="#cb21-17" tabindex="-1"></a><span class="co">#&gt; 4:    ds_region         2       6.0 churn, default</span></span>
+<span id="cb21-18"><a href="#cb21-18" tabindex="-1"></a><span class="co">#&gt; 5:  vl_score_06         2       6.0 churn, default</span></span>
+<span id="cb21-19"><a href="#cb21-19" tabindex="-1"></a><span class="co">#&gt; 6:  vl_score_07         2       8.0 churn, default</span></span>
 <span id="cb21-20"><a href="#cb21-20" tabindex="-1"></a><span class="co">#&gt; 7:   vl_hist_04         2      10.0 churn, default</span></span></code></pre></div>
 <p>A variable approved on both targets is not an artifact of one target
 definition. <code>relaxation</code> records whether the consensus
@@ -830,13 +840,13 @@ come out identical and only the PDO map moves.</p>
 <div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>sc_700<span class="sc">$</span>alignment</span>
 <span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a><span class="co">#&gt; &lt;scr_align&gt; 700 points at odds 30:1 (safe:event), PDO 25 | higher_is_safer</span></span>
 <span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a><span class="co">#&gt;   factor = 36.067376 | offset = 577.327735</span></span>
-<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a><span class="co">#&gt;   calibration: ln(odds) = 0.078349 + -0.950748 * raw  (adj. R2 = 0.9751, 10 bands)</span></span>
-<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a><span class="co">#&gt;   score = 580.153589 + -34.290978 * raw</span></span>
+<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a><span class="co">#&gt;   calibration: ln(odds) = 0.065313 + -0.956631 * raw  (adj. R2 = 0.9858, 10 bands)</span></span>
+<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a><span class="co">#&gt;   score = 579.683392 + -34.503153 * raw</span></span>
 <span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a><span class="co"># the calibration is the same; only factor and offset change</span></span>
 <span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a><span class="fu">c</span>(<span class="at">intercept_600 =</span> sc_risk<span class="sc">$</span>alignment<span class="sc">$</span>calibration<span class="sc">$</span>intercept, <span class="at">intercept_700 =</span> sc_700<span class="sc">$</span>alignment<span class="sc">$</span>calibration<span class="sc">$</span>intercept,</span>
 <span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a>  <span class="at">slope_600 =</span> sc_risk<span class="sc">$</span>alignment<span class="sc">$</span>calibration<span class="sc">$</span>slope, <span class="at">slope_700 =</span> sc_700<span class="sc">$</span>alignment<span class="sc">$</span>calibration<span class="sc">$</span>slope)</span>
 <span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a><span class="co">#&gt; intercept_600 intercept_700     slope_600     slope_700 </span></span>
-<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a><span class="co">#&gt;    0.07834931    0.07834931   -0.95074778   -0.95074778</span></span></code></pre></div>
+<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a><span class="co">#&gt;    0.06531267    0.06531267   -0.95663054   -0.95663054</span></span></code></pre></div>
 <p>Ranking metrics are invariant to a monotone transformation, so AUC,
 KS and Gini are identical to the last digit, while every point value
 moves.</p>
@@ -844,10 +854,10 @@ moves.</p>
 <span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>      <span class="fu">scr_score_metrics</span>(sc_700)[, .(<span class="at">scale =</span> <span class="st">&quot;700/30/25&quot;</span>, sample, auc, ks, gini)])</span>
 <span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a><span class="co">#&gt;        scale  sample       auc        ks      gini</span></span>
 <span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a><span class="co">#&gt;       &lt;char&gt;  &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a><span class="co">#&gt; 1: 600/50/20   train 0.7935697 0.4456476 0.5871394</span></span>
-<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a><span class="co">#&gt; 2: 600/50/20 holdout 0.7320065 0.3553136 0.4640131</span></span>
-<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a><span class="co">#&gt; 3: 700/30/25   train 0.7935697 0.4456476 0.5871394</span></span>
-<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a><span class="co">#&gt; 4: 700/30/25 holdout 0.7320065 0.3553136 0.4640131</span></span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a><span class="co">#&gt; 1: 600/50/20   train 0.7934946 0.4497395 0.5869891</span></span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a><span class="co">#&gt; 2: 600/50/20 holdout 0.7322699 0.3554864 0.4645398</span></span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a><span class="co">#&gt; 3: 700/30/25   train 0.7934946 0.4497395 0.5869891</span></span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a><span class="co">#&gt; 4: 700/30/25 holdout 0.7322699 0.3554864 0.4645398</span></span>
 <span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a><span class="fu">merge</span>(sc_risk<span class="sc">$</span>points[, .(variable, bin, <span class="at">points_600 =</span> points)],</span>
 <span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a>      sc_700<span class="sc">$</span>points[, .(variable, bin, <span class="at">points_700 =</span> points)],</span>
 <span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a>      <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;variable&quot;</span>, <span class="st">&quot;bin&quot;</span>))[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>]</span>
@@ -858,7 +868,7 @@ moves.</p>
 <span id="cb24-16"><a href="#cb24-16" tabindex="-1"></a><span class="co">#&gt; 2:    ds_band      B          0         -1</span></span>
 <span id="cb24-17"><a href="#cb24-17" tabindex="-1"></a><span class="co">#&gt; 3:    ds_band      C          3          3</span></span>
 <span id="cb24-18"><a href="#cb24-18" tabindex="-1"></a><span class="co">#&gt; 4:    ds_band      D         14         17</span></span>
-<span id="cb24-19"><a href="#cb24-19" tabindex="-1"></a><span class="co">#&gt; 5: ds_channel    APP         -5         -6</span></span>
+<span id="cb24-19"><a href="#cb24-19" tabindex="-1"></a><span class="co">#&gt; 5: ds_channel    APP         -5         -7</span></span>
 <span id="cb24-20"><a href="#cb24-20" tabindex="-1"></a><span class="co">#&gt; 6: ds_channel  STORE          9         11</span></span></code></pre></div>
 <p>The two scores are the same log-odds seen through two maps, so one
 can be recovered from the other exactly:</p>
@@ -894,17 +904,17 @@ monitor the scale is on the model card. Record it verbatim.</p>
 <span id="cb26-17"><a href="#cb26-17" tabindex="-1"></a><span class="co">#&gt;  8:                        factor         28.8539</span></span>
 <span id="cb26-18"><a href="#cb26-18" tabindex="-1"></a><span class="co">#&gt;  9:                        offset         487.123</span></span>
 <span id="cb26-19"><a href="#cb26-19" tabindex="-1"></a><span class="co">#&gt; 10:                  align_method      regression</span></span>
-<span id="cb26-20"><a href="#cb26-20" tabindex="-1"></a><span class="co">#&gt; 11:               align_intercept       0.0783493</span></span>
-<span id="cb26-21"><a href="#cb26-21" tabindex="-1"></a><span class="co">#&gt; 12:                   align_slope       -0.950748</span></span>
-<span id="cb26-22"><a href="#cb26-22" tabindex="-1"></a><span class="co">#&gt; 13:                      align_r2        0.975121</span></span>
+<span id="cb26-20"><a href="#cb26-20" tabindex="-1"></a><span class="co">#&gt; 11:               align_intercept       0.0653127</span></span>
+<span id="cb26-21"><a href="#cb26-21" tabindex="-1"></a><span class="co">#&gt; 12:                   align_slope       -0.956631</span></span>
+<span id="cb26-22"><a href="#cb26-22" tabindex="-1"></a><span class="co">#&gt; 13:                      align_r2        0.985783</span></span>
 <span id="cb26-23"><a href="#cb26-23" tabindex="-1"></a><span class="co">#&gt; 14:                       n_train            2800</span></span>
 <span id="cb26-24"><a href="#cb26-24" tabindex="-1"></a><span class="co">#&gt; 15:              event_rate_train          0.1425</span></span>
 <span id="cb26-25"><a href="#cb26-25" tabindex="-1"></a><span class="co">#&gt; 16:                  split_method     out-of-time</span></span>
 <span id="cb26-26"><a href="#cb26-26" tabindex="-1"></a><span class="co">#&gt; 17:                  split_cutoff      2026-05-01</span></span>
 <span id="cb26-27"><a href="#cb26-27" tabindex="-1"></a><span class="co">#&gt; 18:                    challenger            none</span></span>
 <span id="cb26-28"><a href="#cb26-28" tabindex="-1"></a><span class="co">#&gt; 19: challenger_supports_scorecard              NA</span></span>
-<span id="cb26-29"><a href="#cb26-29" tabindex="-1"></a><span class="co">#&gt; 20:                   auc_holdout        0.732007</span></span>
-<span id="cb26-30"><a href="#cb26-30" tabindex="-1"></a><span class="co">#&gt; 21:                    ks_holdout        0.355314</span></span>
+<span id="cb26-29"><a href="#cb26-29" tabindex="-1"></a><span class="co">#&gt; 20:                   auc_holdout         0.73227</span></span>
+<span id="cb26-30"><a href="#cb26-30" tabindex="-1"></a><span class="co">#&gt; 21:                    ks_holdout        0.355486</span></span>
 <span id="cb26-31"><a href="#cb26-31" tabindex="-1"></a><span class="co">#&gt;                             field           value</span></span>
 <span id="cb26-32"><a href="#cb26-32" tabindex="-1"></a><span class="co">#&gt;                            &lt;char&gt;          &lt;char&gt;</span></span></code></pre></div>
 <p>What to write down, and why:</p>
